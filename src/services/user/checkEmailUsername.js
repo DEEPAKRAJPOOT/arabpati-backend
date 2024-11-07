@@ -1,0 +1,56 @@
+import db from '@src/db/models'
+import ajv from '@src/libs/ajv'
+import { getOne } from '../helper/crud'
+import ServiceBase from '@src/libs/serviceBase'
+import { SUCCESS_MSG } from '@src/utils/success'
+
+const schema = {
+  type: 'object',
+  properties: {
+    username: {
+      type: ['string', 'null']
+    },
+    email: {
+      type: ['string', 'null']
+    }
+  }
+}
+
+const constraints = ajv.compile(schema)
+
+export class CheckUniqueEmailUsername extends ServiceBase {
+  get constraints () {
+    return constraints
+  }
+
+  async run () {
+    let { email, username } = this.args
+
+    try {
+      if (email) {
+        email = email.toLowerCase()
+        const emailCheck = await getOne({
+          model: db.User,
+          data: { email },
+          attributes: ['email']
+        })
+
+        if (emailCheck) return this.addError('EmailAlreadyExistsErrorType')
+      }
+
+      if (username) {
+        const usernameCheck = await getOne({
+          model: db.User,
+          data: { username },
+          attributes: ['username']
+        })
+
+        if (usernameCheck) return this.addError('UserNameExistsErrorType')
+      }
+
+      return { checkUniqueConstraint: true, message: SUCCESS_MSG.GET_SUCCESS }
+    } catch (error) {
+      this.addError('InternalServerErrorType', error)
+    }
+  }
+}

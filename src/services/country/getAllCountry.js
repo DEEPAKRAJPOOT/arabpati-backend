@@ -1,0 +1,21 @@
+import db from '@src/db/models'
+import ServiceBase from '@src/libs/serviceBase'
+import { SUCCESS_MSG } from '@src/utils/success'
+
+export class GetAllCountriesService extends ServiceBase {
+  async run () {
+    try {
+      const countries = await db.Country.findAndCountAll({
+        where: { status: true },
+        order: [['name', 'ASC']],
+        attributes: ['name', 'countryId', 'code']
+      })
+
+      if (!countries) return this.addError('CountryNotFoundErrorType')
+
+      return { countries, message: SUCCESS_MSG.GET_SUCCESS }
+    } catch (error) {
+      this.addError('InternalServerErrorType', error)
+    }
+  }
+}

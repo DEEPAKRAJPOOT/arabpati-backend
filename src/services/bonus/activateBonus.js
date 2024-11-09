@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import { Op } from 'sequelize'
 import axios from 'axios'
 
@@ -37,7 +39,7 @@ export class ActivateBonusService extends ServiceBase {
         where: { userId: id, status: { [Op.in]: [USER_BONUS_STATUS_VALUES.IN_PROCESS] } },
         attributes: ['id', 'status']
       })
-      if (activeBonus) return this.addError('ActiveBonusErrorType')
+      if (activeBonus) throw new AppError(Errors.ACTIVE_BONUS)
 
       const userBonusExists = await db.UserBonus.findOne({
         where: { userId: id, id: userBonusId },
@@ -47,7 +49,7 @@ export class ActivateBonusService extends ServiceBase {
           attributes: ['id', 'claimedCount', 'promotionTitle', 'daysToClear']
         },
       })
-      if (!userBonusExists) return this.addError('BonusNotFoundErrorType')
+      if (!userBonusExists) throw new AppError(Errors.BONUS_NOT_FOUND)
       if (userBonusExists.bonusType === BONUS_TYPE.FREESPINS) {
         const freeSpinBonus = await db.FreespinBonus.findOne({
           where: { bonusId: userBonusExists.bonus.id },

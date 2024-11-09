@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import ServiceBase from '@src/libs/serviceBase'
 import db from '@src/db/models'
 import config from '@src/configs/app.config'
@@ -27,14 +29,14 @@ export default class StartGameService extends ServiceBase {
         }]
       })
 
-      if (!casinoGame) return this.addError('GameNotFoundErrorType')
+      if (!casinoGame) throw new AppError(Errors.GAME_NOT_FOUND)
 
       const sessionId = config.get('gsoft.operatorId') + '_' + uuid()
       let gameLauchUrl = `${config.get('gsoft.startGameUrl')}/game?nogsgameid=${casinoGame?.casinoGameId}&nogsoperatorid=${config.get('gsoft.operatorId')}&sessionid=${sessionId}&nogscurrency=USD&nogslang=EN&nogsmode=${gameMode}&accountid=${userId}&homeurl=${config.get('app.userFrontendUrl')}&device_type=${deviceType}&country=US&is_test_account=False&license=${config.get('gsoft.licence')}`
 
       return { gameLauchUrl }
     } catch (err) {
-      return this.addError('InternalServerErrorType')
+      throw new AppError(Errors.INTERNAL_SERVER)
     }
   }
 }

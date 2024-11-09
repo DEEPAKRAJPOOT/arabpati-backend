@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
 import { SUCCESS_MSG } from '@src/utils/success'
@@ -33,7 +35,7 @@ export class UpdateUserCurrencyService extends ServiceBase {
       const isPrimary = await db.Currency.findOne({
         where: { code: currencyCode, isPrimary: false }
       })
-      if (isPrimary) return this.addError('NotPrimaryCurrencyErrorType')
+      if (isPrimary) throw new AppError(Errors.NOT_PRIMARY_CURRENCY)
 
       const updatedOtherFieldData = {
         ...existingUser.other

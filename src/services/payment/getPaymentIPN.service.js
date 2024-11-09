@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import ajv from '../../libs/ajv'
 import db from '@src/db/models'
 import { AMOUNT_TYPE, PAYMENT_PROVIDER, TRANSACTION_STATUS, TRANSACTION_TYPE } from '@src/utils/constant'
@@ -102,7 +104,7 @@ export class GetPaymentIPNService extends ServiceBase {
             return { success: true }
         } catch (error) {
             console.log(error)
-            return this.addError('InternalServerError')
+            throw new AppError(Errors.INTERNAL_SERVER_ERROR)
         }
     }
 }

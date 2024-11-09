@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import Jwt from 'jsonwebtoken'
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
@@ -37,8 +39,8 @@ export class RefreshEmailTokenService extends ServiceBase {
         transaction
       })
 
-      if (!user) return this.addError('UserNotExistsErrorType')
-      if (user.isEmailVerified) return this.addError('EmailAlreadyVerifiedErrorType')
+      if (!user) throw new AppError(Errors.USER_NOT_EXISTS)
+      if (user.isEmailVerified) throw new AppError(Errors.EMAIL_ALREADY_VERIFIED)
 
       const emailToken = Jwt.sign({
         userId: user.uniqueId

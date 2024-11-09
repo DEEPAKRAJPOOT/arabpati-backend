@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import Jwt from 'jsonwebtoken'
 
 import db from '@src/db/models'
@@ -35,9 +37,9 @@ export class VerifyEmailService extends ServiceBase {
     try {
       try {
         emailTokenData = Jwt.verify(emailToken, config.get('jwt.emailTokenKey'))
-        if (!emailTokenData) return this.addError('InvalidTokenErrorType')
+        if (!emailTokenData) throw new AppError(Errors.INVALID_TOKEN)
       } catch (error) {
-        return this.addError('InvalidTokenErrorType', error)
+        throw new AppError(Errors.INVALID_TOKEN_ERROR_TYPE, ERROR)
       }
 
       const userData = await getOne({
@@ -48,7 +50,7 @@ export class VerifyEmailService extends ServiceBase {
       })
 
       const userFrontendUrl = config.get('app.userFrontendUrl')
-      if (!userData) return this.addError('UserNotExistsErrorType')
+      if (!userData) throw new AppError(Errors.USER_NOT_EXISTS)
 
       if (userData.isEmailVerified) {
         return {

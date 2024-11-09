@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
 import ServiceBase from '@src/libs/serviceBase'
@@ -31,7 +33,7 @@ export class GetUserDetailsService extends ServiceBase {
         }],
         order: [[{ model: db.Wallet }, 'isPrimary', 'DESC']] // Place the order outside the include
       })
-      if (!user) return this.addError('UserNotExistsErrorType')
+      if (!user) throw new AppError(Errors.USER_NOT_EXISTS)
 
       return user
     } catch (error) {

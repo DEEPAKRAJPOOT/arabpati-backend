@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import { Op } from 'sequelize'
 import Jwt from 'jsonwebtoken'
 
@@ -38,8 +40,8 @@ export class ForgetPasswordService extends ServiceBase {
         transaction
       })
 
-      if (!checkUserExist) return this.addError('EmailNotExistsErrorType')
-      if (!checkUserExist.isEmailVerified) return this.addError('EmailNotVerifiedErrorType')
+      if (!checkUserExist) throw new AppError(Errors.EMAIL_NOT_EXISTS)
+      if (!checkUserExist.isEmailVerified) throw new AppError(Errors.EMAIL_NOT_VERIFIED)
 
       const newPasswordKey = Jwt.sign({
         userId: checkUserExist.uniqueId

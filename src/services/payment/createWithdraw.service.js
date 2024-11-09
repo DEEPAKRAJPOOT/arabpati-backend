@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import axios from 'axios'
 import ajv from '../../libs/ajv'
 import { GetAuthenticationTokenService } from './getAuthToken.service'
@@ -31,7 +33,7 @@ export class WithdrawAmountService extends ServiceBase {
                 transaction
             })
 
-            if (wallet.amount < amount) return this.addError('BalanceErrorType')
+            if (wallet.amount < amount) throw new AppError(Errors.BALANCE)
 
             // Make payout
             const { result: token } = await GetAuthenticationTokenService.execute()
@@ -78,7 +80,7 @@ export class WithdrawAmountService extends ServiceBase {
             return { success: true }
         } catch (error) {
             console.log(error)
-            return this.addError('InternalServerError')
+            throw new AppError(Errors.INTERNAL_SERVER_ERROR)
         }
     }
 }

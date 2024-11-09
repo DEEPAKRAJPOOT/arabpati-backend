@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
 import ServiceBase from '@src/libs/serviceBase'
@@ -46,7 +48,7 @@ export class GetUserBonusService extends ServiceBase {
         },
       })
 
-      if (!userBonus) return this.addError('BonusNotFoundErrorType')
+      if (!userBonus) throw new AppError(Errors.BONUS_NOT_FOUND)
 
       return { userBonus, messages: SUCCESS_MSG.GET_SUCCESS }
     } catch (error) {

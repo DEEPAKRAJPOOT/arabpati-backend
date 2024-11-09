@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 
 import { USER_BONUS_STATUS_VALUES } from '@src/utils/constants/bonus.constants'
 import db from '@src/db/models'
@@ -29,7 +31,7 @@ export class CancelBonusService extends ServiceBase {
         include: { model: db.Bonus, as: 'bonus', attributes: ['id', 'promotionTitle'] },
       })
 
-      if (!userBonusExists) return this.addError('BonusNotFoundErrorType')
+      if (!userBonusExists) throw new AppError(Errors.BONUS_NOT_FOUND)
 
       await userBonusExists.set({ bonusStatus: USER_BONUS_STATUS_VALUES.FORFEITED }).save({ transaction })
 

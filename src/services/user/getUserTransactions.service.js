@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import ajv from '@src/libs/ajv'
 import db from '@src/db/models'
 import { SUCCESS_MSG } from '@src/utils/success'
@@ -41,7 +43,7 @@ export class GetUserTransactionsService extends ServiceBase {
         offset: ((page - 1) * size)
       })
 
-      if (!transactions) return this.addError('TransactionNotFoundErrorType')
+      if (!transactions) throw new AppError(Errors.TRANSACTION_NOT_FOUND)
 
       return { transactions, message: SUCCESS_MSG.GET_SUCCESS }
     } catch (error) {

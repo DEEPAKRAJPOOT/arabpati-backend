@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import { Op } from 'sequelize'
 
 import db from '@src/db/models'
@@ -28,7 +30,7 @@ export class GetSubCategoryGameService extends ServiceBase {
       const { page, size } = pageValidation(pageNo, limit)
 
       if (subCategoryId) query = { ...query, casinoCategoryId: subCategoryId }
-      // else if (subCategoryId !== 'all') return this.addError('SubCategoryRequiredErrorType')
+      // else if (subCategoryId !== 'all') throw new AppError(Errors.SUB_CATEGORY_REQUIRED)
 
       if (search) searchByName = filterByGameName(query, search)
       if (providerId) {
@@ -38,7 +40,7 @@ export class GetSubCategoryGameService extends ServiceBase {
       // if (deviceType) query = { ...query, devices: { [Op.contains]: [deviceType] } }
 
       // const restricted = await getLocation(ipAddress)
-      // if (!restricted) return this.addError('CountryNotFoundErrorType')
+      // if (!restricted) throw new AppError(Errors.COUNTRY_NOT_FOUND)
 
       // if (restricted.restrictedGames?.length) {
       //   const gamesArray = Array.prototype.concat.apply([], restricted.restrictedGames)
@@ -72,7 +74,7 @@ export class GetSubCategoryGameService extends ServiceBase {
       })
 
       if (!casinoGames) {
-        return this.addError('CategoryGameNotFoundErrorType')
+        throw new AppError(Errors.CATEGORY_GAME_NOT_FOUND)
       }
 
       if (casinoGames.count && casinoGames.rows.length) casinoGames.gameSubCategoryId = casinoGames.rows[0].gameSubCategoryId

@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import Logger from '@src/libs/logger'
 import ServiceBase from '@src/libs/serviceBase'
@@ -26,7 +28,7 @@ export class PragmaticGameUrlService extends ServiceBase {
           where: { userId: playerId },
           attributes: ['uniqueId', 'userId', 'locale']
         })
-        if (!user) return this.addError('UserNotExistsErrorType')
+        if (!user) throw new AppError(Errors.USER_NOT_EXISTS)
         requestData.language = user.locale || 'en'
         requestData.token = user.uniqueId
         requestData.externalPlayerId = user.userId

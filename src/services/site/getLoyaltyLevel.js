@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ServiceBase from '@src/libs/serviceBase'
 import { setLoyaltySequence } from '@src/utils/common'
@@ -11,7 +13,7 @@ export class GetLoyaltyLevelService extends ServiceBase {
         raw: true
       })).value
 
-      if (!loyaltyLevel) return this.addError('TenantLoyaltyLevelsNotFoundErrorType')
+      if (!loyaltyLevel) throw new AppError(Errors.TENANT_LOYALTY_LEVELS_NOT_FOUND)
 
       return { loyaltyLevel: setLoyaltySequence(loyaltyLevel) }
     } catch (error) {

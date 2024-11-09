@@ -9,5 +9,6 @@
 	"PaymentProviderError": "PaymentProviderError",
 	"Payment failed, Payment provider is in-active or not supported for your region.": "Payment failed, Payment provider is in-active or not supported for your region.",
 	"UserInActive": "UserInActive",
-	"": ""
+	"": "",
+	"TypeError": "TypeError"
 }

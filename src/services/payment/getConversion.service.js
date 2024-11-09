@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import axios from 'axios';
 import config from '@src/configs/app.config'
 import ServiceBase from '@src/libs/serviceBase'
@@ -19,7 +21,7 @@ export class GetCurrencyConversionService extends ServiceBase {
 
         } catch (error) {
             console.log(error)
-            return this.addError('InternalServerError')
+            throw new AppError(Errors.INTERNAL_SERVER_ERROR)
         }
     }
 }

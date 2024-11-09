@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import { Op } from 'sequelize'
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
@@ -33,19 +35,19 @@ export class UpdateDocumentService extends ServiceBase {
       const documentLabel = await db.DocumentLabel.findOne({
         where: { documentLabelId }
       })
-      if (!documentLabel) return this.addError('DocumentLabelsNotFoundErrorType')
+      if (!documentLabel) throw new AppError(Errors.DOCUMENT_LABELS_NOT_FOUND)
 
       const documentExists = await db.UserDocument.findOne({
         where: { userId: user.userId, status: { [Op.in]: [STATUS.PENDING, STATUS.APPROVED] }, level: level }
       })
       console.log(documentExists)
-      if (documentExists) return this.addError('DocumentsAlreadyUploadedErrorType')
+      if (documentExists) throw new AppError(Errors.DOCUMENTS_ALREADY_UPLOADED)
 
       if (level === '3' || level === '4') {
         const userDocument = await db.UserDocument.findOne({
           where: { level: parseInt(level) - 1 }
         })
-        if (!userDocument) return this.addError('WrongUserDocumentsLevelErrorType')
+        if (!userDocument) throw new AppError(Errors.WRONG_USER_DOCUMENTS_LEVEL)
       }
 
       const documentData = await uploadHuaweiImage(document)

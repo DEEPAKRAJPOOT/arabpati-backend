@@ -76,11 +76,11 @@ module.exports = (sequelize, DataTypes) => {
       foreignKey: 'adminUserId',
       onDelete: 'cascade'
     })
-    AdminUser.hasMany(models.AffiliateRequest, {
-      foreignKey: 'actionId',
-      as: 'actionAffiliateRequests',
-      constraints: false
-    });
+    // AdminUser.hasMany(models.AffiliateRequest, {
+    //   foreignKey: 'actionId',
+    //   as: 'actionAffiliateRequests',
+    //   constraints: false
+    // });
   }
 
   return AdminUser

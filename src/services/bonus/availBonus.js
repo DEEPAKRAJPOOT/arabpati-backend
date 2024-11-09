@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
 import ServiceBase from '@src/libs/serviceBase'
@@ -29,14 +31,14 @@ export class AvailBonusService extends ServiceBase {
         where: { id: bonusId, status: BONUS_STATUS.ACTIVE },
         attributes: ['id', 'daysToClear']
       })
-      if (!bonusExists) return this.addError('BonusNotFoundErrorType')
+      if (!bonusExists) throw new AppError(Errors.BONUS_NOT_FOUND)
 
       const userBonus = await db.UserBonus.findOne({
         where: { userId, bonusId, bonusStatus: { [Op.in]: ['active', 'completed'] } },
         attributes: ['id'],
         transaction
       })
-      if (userBonus) return this.addError('BonusActiveErrorType')
+      if (userBonus) throw new AppError(Errors.BONUS_ACTIVE)
 
       const activeBonus = await db.UserBonus.findOne({
         where: {
@@ -45,7 +47,7 @@ export class AvailBonusService extends ServiceBase {
         attributes: ['id'],
         transaction
       })
-      if (activeBonus) return this.addError('UserBonusErrorType')
+      if (activeBonus) throw new AppError(Errors.USER_BONUS)
       const expiryDate = new Date()
       expiryDate.setDate(expiryDate.getDate() + bonusExists.daysToClear)
       const createBonus = await db.UserBonus.create({

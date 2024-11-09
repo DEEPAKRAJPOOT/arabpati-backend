@@ -1,9 +1,9 @@
 import { createServer } from 'http'
 import config from '@src/configs/app.config'
-import Logger from '@src/libs/logger'
 import app from '@src/rest-resources'
 import socketServer from '@src/socket-resources'
 import gracefulShutDown from '@src/libs/gracefulShutDown'
+import { Logger } from '@src/libs/logger'
 
 const httpServer = createServer(app)
 

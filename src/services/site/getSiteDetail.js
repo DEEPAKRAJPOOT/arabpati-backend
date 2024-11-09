@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import { getOne } from '../helper/crud'
 import { SUCCESS_MSG } from '@src/utils/success'
@@ -11,7 +13,7 @@ export class SiteDetailService extends ServiceBase {
         data: { key: 'SITE_INFORMATION' }
       })
 
-      if (!tenantDetail) return this.addError('TenantNotFoundErrorType')
+      if (!tenantDetail) throw new AppError(Errors.TENANT_NOT_FOUND)
 
       return { tenantDetail: tenantDetail.value, message: SUCCESS_MSG.GET_SUCCESS }
     } catch (error) {

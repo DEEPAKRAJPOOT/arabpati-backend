@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import ServiceBase from '@src/libs/serviceBase';
 import axios from 'axios';
 
@@ -15,12 +17,12 @@ export class GetPaymentCurrencyService extends ServiceBase {
                     'x-api-key': nowpaymentsConfig.apiKey
                 },
             })
-            if (!response) return this.addError('PaymentFailedErrorType')
+            if (!response) throw new AppError(Errors.PAYMENT_FAILED)
             const data = response.data.currencies
             return data
 
         } catch (error) {
-            return this.addError('InternalServerError')
+            throw new AppError(Errors.INTERNAL_SERVER_ERROR)
         }
     }
 }

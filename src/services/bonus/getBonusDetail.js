@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
@@ -35,7 +37,7 @@ export class GetBonusDetailService extends ServiceBase {
         where: { id: bonusId },
         include: include
       })
-      if (!bonusDetails) return this.addError('BonusNotFoundErrorType')
+      if (!bonusDetails) throw new AppError(Errors.BONUS_NOT_FOUND)
 
       return { bonusDetails }
     } catch (error) {

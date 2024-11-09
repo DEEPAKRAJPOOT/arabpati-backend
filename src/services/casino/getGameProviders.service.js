@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ServiceBase from '@src/libs/serviceBase'
 
@@ -21,7 +23,7 @@ export class GetGameProvidersService extends ServiceBase {
         group: [db.sequelize.col('CasinoProvider.id'), db.sequelize.col('CasinoProvider.name'), db.sequelize.col('CasinoProvider.thumbnail_url')]
       })
 
-      if (!casinoCategories) return this.addError('CategoryGameNotFoundErrorType')
+      if (!casinoCategories) throw new AppError(Errors.CATEGORY_GAME_NOT_FOUND)
 
       const { count } = casinoCategories
       count.sort((provider1, provider2) => {

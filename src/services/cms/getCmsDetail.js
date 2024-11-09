@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
 import { getOne } from '../helper/crud'
@@ -33,7 +35,7 @@ export class GetCmsPageService extends ServiceBase {
 
       const cmsDetails = await getOne({ model: db.CmsPage, data: query })
 
-      if (!cmsDetails) return this.addError('CmsNotFoundErrorType')
+      if (!cmsDetails) throw new AppError(Errors.CMS_NOT_FOUND)
       if (!cmsDetails.content[language]) language = DEFAULT_LANGUAGE
       // cmsDetails.content = insertDynamicDataInCmsTemplate({ template: cmsDetails.content[language], dynamicData: await getDynamicDataValue() })
 

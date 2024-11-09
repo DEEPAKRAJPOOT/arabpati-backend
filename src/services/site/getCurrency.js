@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import { getAll } from '../helper/crud'
 import { SUCCESS_MSG } from '@src/utils/success'
@@ -17,7 +19,7 @@ export class GetCurrencyService extends ServiceBase {
         attributes: ['currencyId', 'name', 'symbol', 'code', 'type']
       })
 
-      if (!currency) return this.addError('CurrencyNotFoundErrorType')
+      if (!currency) throw new AppError(Errors.CURRENCY_NOT_FOUND)
 
       return { currency, message: SUCCESS_MSG.GET_SUCCESS }
     } catch (error) {

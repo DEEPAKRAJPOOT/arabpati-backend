@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models';
 import { createAccessToken } from '@src/helpers/authentication.helpers';
 import ajv from '@src/libs/ajv';
@@ -46,7 +48,7 @@ export class GetAuthTokenService extends ServiceBase {
         },
         order: [[{ model: db.Wallet }, 'isPrimary', 'DESC']]
       })
-      if (!user) return this.addError('UserNotExistsErrorType')
+      if (!user) throw new AppError(Errors.USER_NOT_EXISTS)
       const accessToken = await createAccessToken(user)
 
       return { user, accessToken }

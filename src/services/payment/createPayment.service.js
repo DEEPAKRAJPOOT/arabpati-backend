@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import config from '@src/configs/app.config'
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
@@ -49,7 +51,7 @@ export class CreatePaymentService extends ServiceBase {
                     },
                     data: options
                 })
-                if (!response) return this.addError('ProviderInactiveErrorType')
+                if (!response) throw new AppError(Errors.PROVIDER_INACTIVE)
                 const data = response.data
                 await db.UserDepositAddress.create({
                     userId: userId,
@@ -61,11 +63,11 @@ export class CreatePaymentService extends ServiceBase {
             }
             catch (error) {
                 Logger.info("Error in payment", { exception: error })
-                return this.addError('ProviderInactiveErrorType')
+                throw new AppError(Errors.PROVIDER_INACTIVE)
             }
         } catch (error) {
             console.log(error)
-            return this.addError('InternalServerError')
+            throw new AppError(Errors.INTERNAL_SERVER_ERROR)
         }
     }
 }

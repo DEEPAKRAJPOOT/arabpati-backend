@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
 import ServiceBase from '@src/libs/serviceBase'
@@ -24,7 +26,7 @@ export class RemoveFavoriteGameService extends ServiceBase {
         where: { casinoGameId, userId },
         attributes: ['id']
       })
-      if (!checkFavoriteGameExists) return this.addError('FavoriteGameNotFoundErrorType')
+      if (!checkFavoriteGameExists) throw new AppError(Errors.FAVORITE_GAME_NOT_FOUND)
 
       await db.CasinoFavoriteGame.destroy({ where: { casinoGameId, userId } })
       return { success: true }

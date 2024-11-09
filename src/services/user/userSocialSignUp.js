@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import jwt from 'jsonwebtoken'
 import config from '@src/configs/app.config'
 import db from '@src/db/models'
@@ -91,7 +93,7 @@ export class UserSocialSignUpService extends ServiceBase {
 
       if (username) {
         const usernameCheck = await getOne({ model: db.User, data: { username }, attributes: ['username'], transaction: transaction })
-        if (usernameCheck) return this.addError('UserNameExistsErrorType')
+        if (usernameCheck) throw new AppError(Errors.USER_NAME_EXISTS)
       }
       const newUser = {
         firstName,

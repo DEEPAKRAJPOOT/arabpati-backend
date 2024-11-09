@@ -7,9 +7,9 @@ RUN apk add --no-cache git build-base gcc abuild make bash
 # Add Tini
 RUN apk add --no-cache tini
 
-RUN mkdir -p /home/node/app && chown node:node /home/node/app
+RUN mkdir -p /home/node/app && chown root:root /home/node/app
 
-USER node
+USER root
 
 WORKDIR /home/node/app
 
@@ -49,9 +49,9 @@ RUN apk add --no-cache make
 # Add Tini
 RUN apk add --no-cache tini
 
-RUN mkdir -p /home/node/app && chown node:node /home/node/app
+RUN mkdir -p /home/node/app && chown root:root /home/node/app
 
-USER node
+USER root
 
 WORKDIR /home/node/app
 

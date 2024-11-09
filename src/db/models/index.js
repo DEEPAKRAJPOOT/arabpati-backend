@@ -1,7 +1,7 @@
-import { readdirSync } from 'fs'
-import { basename as _basename, join } from 'path'
-import Sequelize from 'sequelize'
 import config from '@src/configs/app.config'
+import { readdirSync } from 'fs'
+import path, { basename as _basename } from 'path'
+import Sequelize from 'sequelize'
 
 const basename = _basename(__filename)
 const env = config.get('env')
@@ -26,7 +26,7 @@ readdirSync(__dirname)
     file.indexOf('.') !== 0 && file !== basename && file.slice(-3) === '.js'
   ))
   .forEach((file) => {
-    const model = sequelize.import(join(__dirname, file))
+    const model = require(path.join(__dirname, file))(sequelize, Sequelize.DataTypes)
     db[model.name] = model
   })
 

@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import { Op } from 'sequelize'
 
 import db from '@src/db/models'
@@ -60,7 +62,7 @@ export class GetWithdrawRequestsService extends ServiceBase {
         attributes: ['withdrawRequestId', 'transactionId', 'userId', 'createdAt', 'updatedAt', 'status', 'amount', 'paymentProvider']
       })
 
-      if (!withdrawRequest) return this.addError('WithdrawRequestNotFoundErrorType')
+      if (!withdrawRequest) throw new AppError(Errors.WITHDRAW_REQUEST_NOT_FOUND)
 
       return { withdrawRequest, message: SUCCESS_MSG.GET_SUCCESS }
     } catch (error) {

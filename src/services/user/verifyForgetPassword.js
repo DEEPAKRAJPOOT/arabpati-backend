@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import Jwt from 'jsonwebtoken'
 
 import db from '@src/db/models'
@@ -37,12 +39,12 @@ export class VerifyForgetPasswordService extends ServiceBase {
       try {
         newPasswordKeyData = Jwt.verify(newPasswordKey, config.get('jwt.resetPasswordKey'))
 
-        if (!newPasswordKeyData) return this.addError('ResetPasswordTokenErrorType')
+        if (!newPasswordKeyData) throw new AppError(Errors.RESET_PASSWORD_TOKEN)
         if (!password && !uuid) return { tokenValid: true, uuid: newPasswordKeyData.userId, newPasswordKey, message: 'Reset your password' }
 
         uuid = newPasswordKeyData.userId
       } catch (error) {
-        return this.addError('ResetPasswordTokenErrorType', error)
+        throw new AppError(Errors.RESET_PASSWORD_TOKEN_ERROR_TYPE, ERROR)
       }
 
       const userData = await db.User.findOne({
@@ -56,9 +58,9 @@ export class VerifyForgetPasswordService extends ServiceBase {
         }
       })
 
-      if (!userData?.userDetails) return this.addError('ResetPasswordTokenErrorType')
-      if (!userData) return this.addError('UserNotExistsErrorType')
-      if (uuid !== newPasswordKeyData.userId) return this.addError('ResetPasswordTokenErrorType')
+      if (!userData?.userDetails) throw new AppError(Errors.RESET_PASSWORD_TOKEN)
+      if (!userData) throw new AppError(Errors.USER_NOT_EXISTS)
+      if (uuid !== newPasswordKeyData.userId) throw new AppError(Errors.RESET_PASSWORD_TOKEN)
 
       await updateEntity({
         model: db.User,

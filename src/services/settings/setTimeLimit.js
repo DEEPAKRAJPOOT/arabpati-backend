@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import ajv from '@src/libs/ajv'
 import db from '@src/db/models'
 import { getOne } from '../helper/crud'
@@ -28,19 +30,19 @@ export class SetTimeLimitService extends ServiceBase {
     const { id, user, timeLimit, password, reset } = this.args
 
     try {
-      if (!(await comparePassword(password, user.password))) return this.addError('IncorrectPasswordErrorType')
+      if (!(await comparePassword(password, user.password))) throw new AppError(Errors.INCORRECT_PASSWORD)
 
       const userLimits = await getOne({ model: db.Limit, data: { userId: id } })
 
       if (userLimits.timeLimit && new Date(userLimits.timeLimitExpiry) >= new Date()) {
-        return this.addError('InvalidActionErrorType')
+        throw new AppError(Errors.INVALID_ACTION)
       }
       if (reset) {
         await userLimits.set({ timeLimit: null, timeLimitExpiry: null, timeLimitUpdatedAt: new Date() }).save()
         return { reset: true, limit: userLimits }
       }
 
-      if (timeLimit > 24 || timeLimit < 1) return this.addError('SessionTimeLimitErrorType')
+      if (timeLimit > 24 || timeLimit < 1) throw new AppError(Errors.SESSION_TIME_LIMIT)
 
       const now = new Date()
       now.setDate(now.getDate() + 1)

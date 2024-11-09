@@ -1,96 +1,134 @@
 import fs from 'fs'
 import path from 'path'
-import winston from 'winston'
+import pino from 'pino'
 import config from '@src/configs/app.config'
 
+// Define the log directory and create it if it does not exist
 const logDir = 'logs'
-const { combine, timestamp, label, printf, colorize } = winston.format
-
-// Create the log directory if it does not exist
 if (!fs.existsSync(logDir)) fs.mkdirSync(logDir)
 
+// Pino transports for file and console output
 const transports = [
-  new winston.transports.File({ filename: path.join(logDir, 'error.log'), level: 'error', handleExceptions: true }),
-  new winston.transports.File({ filename: path.join(logDir, 'combined.log'), handleExceptions: true })
+  {
+    target: 'pino/file',
+    options: { destination: path.join(logDir, 'error.log'), level: 'error' }
+  },
+  {
+    target: 'pino/file',
+    options: { destination: path.join(logDir, 'combined.log') }
+  },
+  {
+    target: 'pino-pretty',
+    options: { colorize: true, level: config.get('log_level') || 'info' }
+  }
 ]
 
-// if (config.get('env') !== 'production') {
-transports.push(new winston.transports.Console({
-  handleExceptions: true
-}))
-
-const customFormat = printf(info => {
-  let msg = `Process: ${process.pid} ${info.timestamp} [${info.label}] ${info.level}: `
-  info = typeof info.message === 'object' ? info.message : info
-
-  msg += info.logTitle ? `${info.logTitle}` : ''
-  msg += info.message ? `${typeof info.message === 'object' ? JSON.stringify(info.message) : info.message} ` : ''
-  msg += info.class ? `class: ${typeof info.class === 'object' ? info.class : info.class} ` : ''
-  msg += info.context ? `context: ${typeof info.context === 'object' ? info.context : info.context} ` : ''
-  msg += info.metadata ? `metadata: ${typeof info.metadata === 'object' ? info.metadata : info.metadata} ` : ''
-  msg += info.exceptionBacktrace ? `exceptionBacktrace: ${typeof info.exceptionBacktrace === 'object' ? info.exceptionBacktrace : info.exceptionBacktrace} ` : ''
-  msg += info.fault ? `fault: ${typeof info.fault === 'object' ? info.fault : info.fault} ` : ''
-  return msg
+// Create the logger with options
+const logger = pino({
+  level: config.get('log_level') || 'info',
+  timestamp: () => `,"timestamp":"${new Date().toISOString()}"`,
+  transport: {
+    targets: transports
+  },
+  base: {
+    appName: config.get('app.name'),
+    pid: process.pid
+  }
 })
 
-const format = combine(
-  colorize(),
-  label({ label: config.get('app.name') }),
-  timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
-  winston.format.prettyPrint(),
-  customFormat
-)
-
-const logger = winston.createLogger({ level: config.get('log_level') || 'info', transports, exitOnError: false, format })
-
-export default class Logger {
-  static info (logTitle, argHash = {}) {
+export class Logger {
+  /**
+   * Info-level log
+   * @param {string} logTitle - The log title
+   * @param {Object} [argHash={}] - Additional log data
+   */
+  static info(logTitle, argHash = {}) {
     this.log('info', logTitle, argHash)
   }
 
-  static debug (logTitle, argHash = {}) {
+  /**
+   * Debug-level log
+   * @param {string} logTitle - The log title
+   * @param {Object} [argHash={}] - Additional log data
+   */
+  static debug(logTitle, argHash = {}) {
     this.log('debug', logTitle, argHash)
   }
 
-  static error (logTitle, argHash = {}) {
+  /**
+   * Error-level log
+   * @param {string} logTitle - The log title
+   * @param {Object} [argHash={}] - Additional log data
+   */
+  static error(logTitle, argHash = {}) {
     this.log('error', logTitle, argHash)
   }
 
-  static custom (type, logTitle, argHash = {}) {
-    const allArgs = { logTitle, argHash }
-    const logMessage = this.buildMessage(allArgs)
-    logger[type](logMessage)
+  /**
+   * Custom log type handler
+   * @param {string} type - The log type (e.g., info, debug, error)
+   * @param {string} logTitle - The log title
+   * @param {Object} [argHash={}] - Additional log data
+   */
+  static custom(type, logTitle, argHash = {}) {
+    this.log(type, logTitle, argHash)
   }
 
-  static log (logType, logTitle, argHash) {
-    const allArgs = { logTitle, ...argHash }
-    const logMessage = this.buildMessage(allArgs)
-    this.writeToLog(logType, logTitle, logMessage, argHash)
+  /**
+   * Main log method to construct and log messages
+   * @param {string} logType - The log level/type
+   * @param {string} logTitle - The title or main message of the log
+   * @param {Object} argHash - Additional context for the log message
+   */
+  static log(logType, logTitle, argHash = {}) {
+    const logMessage = this.buildMessage(logTitle, argHash)
+    this.writeToLog(logType, logMessage, argHash)
   }
 
-  static writeToLog (logType, logTitle, logMessage, argHash) {
-    if (argHash && ['start', 'around'].indexOf(argHash.wrap) !== -1) {
-      logger[logType](this.generateWrapStr(logTitle, 'START', argHash.extraData))
-    } else if (argHash && ['end', 'around'].indexOf(argHash.wrap) !== -1) {
-      logger[logType](this.generateWrapStr(logTitle, 'END', argHash.extraData))
-    } else logger[logType](logMessage)
+  /**
+   * Builds the log message object with structured data
+   * @param {string} logTitle - The main title or message
+   * @param {Object} logAttrs - Additional logging attributes
+   * @returns {Object} - Structured log message
+   */
+  static buildMessage(logTitle, logAttrs) {
+    return {
+      logTitle,
+      ...(logAttrs.klass ? { class: logAttrs.klass.name } : {}),
+      ...(logAttrs.message ? { message: logAttrs.message } : {}),
+      ...(logAttrs.context ? { context: logAttrs.context } : {}),
+      ...(logAttrs.metadata ? { metadata: logAttrs.metadata } : {}),
+      ...(logAttrs.exception ? { exceptionBacktrace: logAttrs.exception.stack } : {}),
+      ...(logAttrs.fault ? { fault: logAttrs.fault } : {})
+    }
   }
 
-  static generateWrapStr (logTitle, separatorType, extraData) {
+  /**
+   * Writes the log message to Pino based on the log level and any special wrappers
+   * @param {string} logType - The log level/type
+   * @param {Object} logMessage - The structured log message
+   * @param {Object} argHash - Additional context for special logging cases
+   */
+  static writeToLog(logType, logMessage, argHash) {
+    if (argHash && ['start', 'around'].includes(argHash.wrap)) {
+      logger[logType](this.generateWrapStr(logMessage.logTitle, 'START', argHash.extraData))
+    } else if (argHash && ['end', 'around'].includes(argHash.wrap)) {
+      logger[logType](this.generateWrapStr(logMessage.logTitle, 'END', argHash.extraData))
+    } else {
+      logger[logType](logMessage)
+    }
+  }
+
+  /**
+   * Generates a formatted start or end message for wrapped log entries
+   * @param {string} logTitle - The main title of the log
+   * @param {string} separatorType - Either "START" or "END"
+   * @param {string} [extraData] - Optional additional data to append
+   * @returns {string} - Formatted wrap message
+   */
+  static generateWrapStr(logTitle, separatorType, extraData) {
     return `${separatorType}${'-'.repeat(5)}${logTitle.toUpperCase()}${'-'.repeat(5)}${
       extraData ? `${extraData}${'-'.repeat(5)}` : ''
     }${separatorType}`
-  }
-
-  static buildMessage (logAttrs) {
-    const msg = { logTitle: logAttrs.logTitle }
-    if (logAttrs.klass) { msg.class = logAttrs.klass.name }
-    if (logAttrs.message) { msg.message = logAttrs.message }
-    if (logAttrs.context) { msg.context = logAttrs.context }
-    if (logAttrs.metadata) { msg.metadata = logAttrs.metadata }
-    if (logAttrs.exception) { msg.exceptionBacktrace = logAttrs.exception.stack }
-    if (logAttrs.fault) { msg.fault = logAttrs.fault }
-
-    return msg
   }
 }

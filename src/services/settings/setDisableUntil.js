@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
 import { updateEntity } from '../helper/crud'
@@ -32,14 +34,14 @@ export class SetDisableUntilService extends ServiceBase {
     let timeStamp, isSelfExclusionPermanent
 
     try {
-      if (!(await comparePassword(password, user.password))) return this.addError('IncorrectPasswordErrorType')
+      if (!(await comparePassword(password, user.password))) throw new AppError(Errors.INCORRECT_PASSWORD)
 
-      if (disableUntil && new Date(disableUntil) >= new Date()) return this.addError('UserDisableUntilErrorType', `${(new Date(disableUntil)).toString()}`)
+      if (disableUntil && new Date(disableUntil) >= new Date()) throw new AppError(Errors.USER_DISABLE_UNTIL_ERROR_TYPE)
 
       if (!type) type = BREAK_TYPE.TAKE_A_BREAK
 
       if (type === BREAK_TYPE.TAKE_A_BREAK) {
-        if (days <= 0 || days > 30) return this.addError('TakeABreakDayErrorType')
+        if (days <= 0 || days > 30) throw new AppError(Errors.TAKE_ABREAK_DAY)
 
         const now = new Date()
         now.setDate(now.getDate() + days)

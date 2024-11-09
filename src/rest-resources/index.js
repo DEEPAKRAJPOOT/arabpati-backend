@@ -6,7 +6,7 @@ import morgan from 'morgan'
 
 import i18n from '@src/libs/i18n'
 import routes from '@src/rest-resources/routes'
-import errorHandlerMiddleware from './middlewares/errorHandler.middleware'
+import {errorHandlerMiddleware} from './middlewares/errorHandler.middleware'
 
 const app = express()
 

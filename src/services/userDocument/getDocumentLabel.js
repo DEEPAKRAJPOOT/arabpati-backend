@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import { Op } from 'sequelize'
 
 import ajv from '@src/libs/ajv'
@@ -42,7 +44,7 @@ export class GetDocumentLabelService extends ServiceBase {
         attributes: ['documentLabelId', 'name']
       })
 
-      if (!documentLabel) return this.addError('DocumentLabelsNotFoundErrorType')
+      if (!documentLabel) throw new AppError(Errors.DOCUMENT_LABELS_NOT_FOUND)
 
       return { documentLabel, message: SUCCESS_MSG.GET_SUCCESS }
     } catch (error) {

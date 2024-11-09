@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import { Op, Sequelize } from 'sequelize'
 
 import db from '@src/db/models'
@@ -59,7 +61,7 @@ export class GetAllGamesService extends ServiceBase {
       if (isFeatured) query = { ...query, isFeatured: JSON.parse(isFeatured) }
 
       const restricted = await getLocation(ipAddress)
-      if (!restricted) return this.addError('CountryNotFoundErrorType')
+      if (!restricted) throw new AppError(Errors.COUNTRY_NOT_FOUND)
 
       let include = [
         {
@@ -99,7 +101,7 @@ export class GetAllGamesService extends ServiceBase {
       })
 
       if (!categoryGames) {
-        return this.addError('GameNotFoundErrorType')
+        throw new AppError(Errors.GAME_NOT_FOUND)
       }
       return { categoryGames, message: SUCCESS_MSG.GET_SUCCESS }
     } catch (error) {

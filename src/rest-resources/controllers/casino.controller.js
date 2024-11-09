@@ -28,7 +28,9 @@ export class CasinoController {
 
   static async getCasinoGames(req, res, next) {
     try {
+      console.log("getCasinoGamesgetCasinoGamesgetCasinoGamesgetCasinoGames")
       const { result, successful, errors } = await GetCasinoGamesService.execute({ ...req.query, ...req.body, userId: userId(req), ipAddress: userIP(req) })
+      console.log("getCasinoGamesgetCasinoGamesgetCasinoGamesgetCasinoGames==============")
       sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
     } catch (error) {
       next(error)

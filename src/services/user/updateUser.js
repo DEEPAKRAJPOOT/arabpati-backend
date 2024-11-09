@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
 import ServiceBase from '@src/libs/serviceBase'
@@ -33,7 +35,7 @@ export class UpdateUserService extends ServiceBase {
     let { userId, dateOfBirth } = this.args
     const transaction = this.context.sequelizeTransaction
     try {
-      if (isOver18(dateOfBirth)) return this.addError('AgeIsBelow18ErrorType')
+      if (isOver18(dateOfBirth)) throw new AppError(Errors.AGE_IS_BELOW18)
       const user = await db.User.findOne({
         where: { userId },
         transaction

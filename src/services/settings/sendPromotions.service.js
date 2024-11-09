@@ -1,7 +1,7 @@
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
 import ServiceBase from '@src/libs/serviceBase'
-import bot from '@src/libs/telegramBot'
+// import bot from '@src/libs/telegramBot'
 
 const constraints = ajv.compile({
     type: 'object',
@@ -28,7 +28,7 @@ export class SendPromotionsService extends ServiceBase {
 
             const users = await db.User.findAll({ attributes: ['telegramId'] })
             const sendMessages = users.map((user) => {
-                return bot.telegram.sendPhoto(user.telegramId, image, { caption: content, parse_mode: 'HTML' })
+                // return bot.telegram.sendPhoto(user.telegramId, image, { caption: content, parse_mode: 'HTML' })
             })
 
             await Promise.all(sendMessages)

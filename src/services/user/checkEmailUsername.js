@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
 import { getOne } from '../helper/crud'
@@ -35,7 +37,7 @@ export class CheckUniqueEmailUsername extends ServiceBase {
           attributes: ['email']
         })
 
-        if (emailCheck) return this.addError('EmailAlreadyExistsErrorType')
+        if (emailCheck) throw new AppError(Errors.EMAIL_ALREADY_EXISTS)
       }
 
       if (username) {
@@ -45,7 +47,7 @@ export class CheckUniqueEmailUsername extends ServiceBase {
           attributes: ['username']
         })
 
-        if (usernameCheck) return this.addError('UserNameExistsErrorType')
+        if (usernameCheck) throw new AppError(Errors.USER_NAME_EXISTS)
       }
 
       return { checkUniqueConstraint: true, message: SUCCESS_MSG.GET_SUCCESS }

@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
 import ServiceBase from '@src/libs/serviceBase'
@@ -28,7 +30,7 @@ export class UpdateGhostMode extends ServiceBase {
         attributes: ['isGhostMode']
       })
 
-      if(!userExist) return this.addError('UserNotExistsErrorType')
+      if(!userExist) throw new AppError(Errors.USER_NOT_EXISTS)
 
       await db.User.update({ isGhostMode: isGhostMode}, {
         where: { userId: id }

@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import Logger from '@src/libs/logger'
 import ServiceBase from '@src/libs/serviceBase'
@@ -15,7 +17,7 @@ export class PragmaticCreatePlayerService extends ServiceBase {
         where: { userId },
         attributes: ['uniqueId', 'userId', 'locale', 'currencyCode', 'other']
       })
-      if (!user) return this.addError('UserNotExistsErrorType')
+      if (!user) throw new AppError(Errors.USER_NOT_EXISTS)
 
       const currency = await db.Currency.findAll({
         where: { type: 1 },

@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import { Op, Sequelize } from 'sequelize'
 
 import db from '@src/db/models'
@@ -39,7 +41,7 @@ export class GetCashbackBonusService extends ServiceBase {
         if (userDetails) country = userDetails.countryCode
       } else {
         const restricted = await getLocation(ipAddress)
-        if (!restricted) return this.addError('CountryNotFoundErrorType')
+        if (!restricted) throw new AppError(Errors.COUNTRY_NOT_FOUND)
 
         country = restricted?.code
       }

@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
 import { getOne } from '../helper/crud'
@@ -30,7 +32,7 @@ export class SetLossLimitService extends ServiceBase {
     const { id, user, daily, weekly, monthly, password, reset } = this.args
 
     try {
-      if (!(await comparePassword(password, user.password))) return this.addError('IncorrectPasswordErrorType')
+      if (!(await comparePassword(password, user.password))) throw new AppError(Errors.INCORRECT_PASSWORD)
 
       const userLimits = await getOne({ model: db.Limit, data: { userId: id } })
 

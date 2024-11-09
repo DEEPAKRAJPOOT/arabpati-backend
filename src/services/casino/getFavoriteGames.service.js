@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
 import ServiceBase from '@src/libs/serviceBase'
@@ -62,7 +64,7 @@ export class GetFavoriteGamesService extends ServiceBase {
         ]
       })
 
-      if (!favoriteGames) return this.addError('FavoriteGamesNotFoundErrorType')
+      if (!favoriteGames) throw new AppError(Errors.FAVORITE_GAMES_NOT_FOUND)
 
       return { favoriteGames }
     } catch (error) {

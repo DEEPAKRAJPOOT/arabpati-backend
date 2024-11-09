@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import config from '@src/configs/app.config'
 import axios from 'axios';
 import ServiceBase from '@src/libs/serviceBase'
@@ -19,15 +21,15 @@ export class GetAuthenticationTokenService extends ServiceBase {
                     },
                     data: options
                 })
-                if (!response) return this.addError('ProviderInactiveErrorType')
+                if (!response) throw new AppError(Errors.PROVIDER_INACTIVE)
                 return response.data
 
             }
             catch (error) {
-                return this.addError('ProviderInactiveErrorType')
+                throw new AppError(Errors.PROVIDER_INACTIVE)
             }
         } catch (error) {
-            return this.addError('InternalServerError')
+            throw new AppError(Errors.INTERNAL_SERVER_ERROR)
         }
     }
 }

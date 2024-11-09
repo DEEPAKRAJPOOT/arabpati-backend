@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ServiceBase from '@src/libs/serviceBase'
 
@@ -29,7 +31,7 @@ export default class GetAccountService extends ServiceBase {
                 bonus_balance: 0,
             }
         } catch (err) {
-            return this.addError('InternalServerErrorType')
+            throw new AppError(Errors.INTERNAL_SERVER)
         }
     }
 }

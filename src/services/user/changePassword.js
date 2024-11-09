@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
 import { SUCCESS_MSG } from '@src/utils/success'
@@ -37,11 +39,11 @@ export class ChangePasswordService extends ServiceBase {
         where: { userId: user.userId },
         attributes: ['userId', 'isEmailVerified', 'email', 'locale', 'username'],
       })
-      if (!userDetails) return this.addError('UserNotExistsErrorType')
+      if (!userDetails) throw new AppError(Errors.USER_NOT_EXISTS)
 
-      if (!(await comparePassword(password, user.password))) return this.addError('IncorrectPasswordErrorType')
+      if (!(await comparePassword(password, user.password))) throw new AppError(Errors.INCORRECT_PASSWORD)
 
-      if(password === newPassword) return this.addError('CurrentAndNewPasswordSameErrorType')
+      if(password === newPassword) throw new AppError(Errors.CURRENT_AND_NEW_PASSWORD_SAME)
 
       await user.set({ password: encryptPassword(newPassword) }).save()
      // await socketServer.redisClient.del(`user:${user.uniqueId}`)

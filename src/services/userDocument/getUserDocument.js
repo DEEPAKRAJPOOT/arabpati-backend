@@ -1,3 +1,5 @@
+import { Errors } from "@src/errors/errorCodes"
+import { AppError } from "@src/errors/app.error"
 import ajv from '@src/libs/ajv'
 import db from '@src/db/models'
 import { SUCCESS_MSG } from '@src/utils/success'
@@ -29,7 +31,7 @@ export class GetUserDocumentService extends ServiceBase {
         }
       })
 
-      if (!userDocument) return this.addError('UserDocumentsNotFoundErrorType')
+      if (!userDocument) throw new AppError(Errors.USER_DOCUMENTS_NOT_FOUND)
 
       return { userDocument, message: SUCCESS_MSG.GET_SUCCESS }
     } catch (error) {

@@ -28,7 +28,7 @@ export class SetDepositLimitService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { id, user, daily, weekly, monthly, password, reset } = this.args
 
     try {

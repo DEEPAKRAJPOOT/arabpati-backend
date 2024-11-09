@@ -9,7 +9,7 @@ import qs from 'qs'
 import { calculateHash } from '@src/utils/common'
 
 export class PragmaticGameUrlService extends ServiceBase {
-  async run () {
+  static async run () {
     const { playerId, gameId, playMode, platform } = this.args
 
     try {

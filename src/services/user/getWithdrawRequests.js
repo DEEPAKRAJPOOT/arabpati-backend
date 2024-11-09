@@ -43,7 +43,7 @@ export class GetWithdrawRequestsService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { limit, pageNo, status, id, startDate, endDate, search } = this.args
 
     try {

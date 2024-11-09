@@ -30,7 +30,7 @@ export class ActivateBonusService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { id, userBonusId, user } = this.args
     const transaction = this.context.sequelizeTransaction
 

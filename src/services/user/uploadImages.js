@@ -21,7 +21,7 @@ export class UploadImagesService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { id, file } = this.args
 
     try {

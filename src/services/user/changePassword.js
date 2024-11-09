@@ -31,7 +31,7 @@ export class ChangePasswordService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { newPassword, password, user } = this.args
 
     try {

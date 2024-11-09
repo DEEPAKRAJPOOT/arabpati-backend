@@ -15,8 +15,8 @@ export default class PaymentController {
      */
     static async createPayment(req, res, next) {
         try {
-            const { result, successful, errors } = await CreatePaymentService.execute(req.body, req.context)
-            sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+            const data = await CreatePaymentService.execute(req.body, req.context)
+            sendResponse({ req, res, next }, data)
         } catch (error) {
             next(error)
         }
@@ -25,9 +25,9 @@ export default class PaymentController {
     static async getIPNPaymentStatus(req, res, next) {
         try {
             Logger.info("===getIPNPaymentStatus===== ", { message: JSON.stringify(req.body) })
-            const { result, successful, errors } = await GetPaymentIPNService.execute(req.body, req.context)
+            const data = await GetPaymentIPNService.execute(req.body, req.context)
             console.log(result, successful, errors, "===")
-            sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+            sendResponse({ req, res, next }, data)
             // res.json(result.result)
         } catch (error) {
             console.log(error)
@@ -37,8 +37,8 @@ export default class PaymentController {
 
     static async getCurrencies(req, res, next) {
         try {
-            const { result, successful, errors } = await GetPaymentCurrencyService.execute(req.query, req.context)
-            sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+            const data = await GetPaymentCurrencyService.execute(req.query, req.context)
+            sendResponse({ req, res, next }, data)
         } catch (error) {
             next(error)
         }
@@ -46,8 +46,8 @@ export default class PaymentController {
 
     static async getConversion(req, res, next) {
         try {
-            const { result, successful, errors } = await GetCurrencyConversionService.execute(req.query, req.context)
-            sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+            const data = await GetCurrencyConversionService.execute(req.query, req.context)
+            sendResponse({ req, res, next }, data)
         } catch (error) {
             next(error)
         }
@@ -55,8 +55,8 @@ export default class PaymentController {
 
     static async withdrawAmount(req, res, next) {
         try {
-            const { result, successful, errors } = await WithdrawAmountService.execute(req.body, req.context)
-            sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+            const data = await WithdrawAmountService.execute(req.body, req.context)
+            sendResponse({ req, res, next }, data)
         } catch (error) {
             next(error)
         }

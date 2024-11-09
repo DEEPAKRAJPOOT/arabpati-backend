@@ -25,7 +25,7 @@ export class RefreshEmailTokenService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     let { email } = this.args
     const transaction = this.context.sequelizeTransaction
 

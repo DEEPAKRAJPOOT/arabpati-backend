@@ -20,7 +20,7 @@ export class GetPromotionsService extends ServiceBase{
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { limit, pageNo, category } = this.args
 
     try {

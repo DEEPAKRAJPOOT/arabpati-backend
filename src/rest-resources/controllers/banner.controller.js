@@ -4,8 +4,8 @@ import { GetPromotionsService, GetBannersService } from "@src/services/banner"
 export default class BannerController {
   static async getPromotions (req, res, next) {
     try {
-      const { result, successful, errors } = await GetPromotionsService.execute({ ...req.body, ...req.query })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetPromotionsService.execute({ ...req.body, ...req.query })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -13,8 +13,8 @@ export default class BannerController {
 
   static async getBanners (req, res, next) {
     try {
-      const { result, successful, errors } = await GetBannersService.execute({ ...req.body, ...req.query })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetBannersService.execute({ ...req.body, ...req.query })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }

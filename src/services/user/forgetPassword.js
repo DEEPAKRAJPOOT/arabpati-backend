@@ -28,7 +28,7 @@ export class ForgetPasswordService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     let { email, origin } = this.args
     const transaction = this.context.sequelizeTransaction
 

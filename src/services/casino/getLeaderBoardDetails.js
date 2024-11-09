@@ -30,7 +30,7 @@ export class GetLeaderBoardDetails extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { limit, pageNo, actionType, search } = this.args
     let query, gameName
     if (actionType) query = { actionType: actionType }

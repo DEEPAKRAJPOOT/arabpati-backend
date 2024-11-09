@@ -20,7 +20,7 @@ export class GetSubCategoryGameService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     let { limit, pageNo, subCategoryId, search, providerId, userId } = this.args
     let query = { isActive: true }
     let include = []

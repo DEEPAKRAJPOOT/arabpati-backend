@@ -28,7 +28,7 @@ export class SetDisableUntilService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     let { id, user, type, days, password, portal } = this.args
     const disableUntil = user.selfExclusion
     let timeStamp, isSelfExclusionPermanent

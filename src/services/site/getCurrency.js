@@ -6,7 +6,7 @@ import { SUCCESS_MSG } from '@src/utils/success'
 import ServiceBase from '@src/libs/serviceBase'
 
 export class GetCurrencyService extends ServiceBase {
-  async run () {
+  static async run () {
     try {
       const { type } = this.args
       let query = { isActive: true, isPrimary: true }

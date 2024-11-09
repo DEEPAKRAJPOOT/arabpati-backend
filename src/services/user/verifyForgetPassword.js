@@ -31,7 +31,7 @@ export class VerifyForgetPasswordService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     let { newPasswordKey, password, uuid } = this.args
     let newPasswordKeyData
 

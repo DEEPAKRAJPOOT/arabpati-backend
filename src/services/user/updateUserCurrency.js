@@ -24,7 +24,7 @@ export class UpdateUserCurrencyService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { id, currencyCode, hideZero, displayCryptoInFlat, faitCurrencyCode } = this.args
     try {
       const existingUser = await db.User.findOne({

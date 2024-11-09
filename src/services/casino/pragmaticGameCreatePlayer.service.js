@@ -9,7 +9,7 @@ import qs from 'qs'
 import { calculateHash } from '@src/utils/common'
 
 export class PragmaticCreatePlayerService extends ServiceBase {
-  async run () {
+  static async run () {
     const { userId } = this.args
 
     try {

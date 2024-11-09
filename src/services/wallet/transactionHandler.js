@@ -16,7 +16,7 @@ export class TransactionHandlerService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const {
       adminDetails, sourceUser, transaction, amountType, addAmount, conversionRate, status, transactionType, paymentTransactionId,
       paymentTransactionName, paymentProvider, moreDetails, options, isSuccess, beforeBalance

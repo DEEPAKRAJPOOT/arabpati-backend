@@ -19,7 +19,7 @@ export class GetCurrentWinnerService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     let { limit } = this.args
 
     try {

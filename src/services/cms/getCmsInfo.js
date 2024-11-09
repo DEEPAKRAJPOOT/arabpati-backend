@@ -3,7 +3,7 @@ import ServiceBase from '@src/libs/serviceBase'
 import { SUCCESS_MSG } from '@src/utils/success'
 
 export class GetCmsInfoService extends ServiceBase {
-  async run () {
+  static async run () {
     try {
       const cmsDetails = await db.CmsPage.findAll({
         where: { isActive: true },

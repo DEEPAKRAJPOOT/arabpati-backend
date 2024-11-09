@@ -19,7 +19,7 @@ export class GetLoyaltyDetailsService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { user } = this.args
 
     try {

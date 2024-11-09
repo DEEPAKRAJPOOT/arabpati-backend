@@ -5,13 +5,13 @@ import { Logger } from './logger'
 import dayjs from "dayjs"
 
 /**
- * @class ServiceBase
+ * @class BusinessLogicBase
  * Base class for services handling business logic with centralized logging and error management.
  * @property {Object} args - Input parameters for the service.
  * @property {Object} context - Context data (e.g., user session info).
  * @property {Object} dbTransaction - Database transaction instance.
  */
-export class ServiceBase {
+export class BusinessLogicBase {
   args         // Input parameters
   context      // Context data (e.g., user session info)
 
@@ -74,4 +74,4 @@ export class ServiceBase {
   }
 }
 
-export default ServiceBase
+export default BusinessLogicBase

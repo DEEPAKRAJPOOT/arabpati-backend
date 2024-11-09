@@ -16,11 +16,11 @@ const schema = {
 const constraints = ajv.compile(schema)
 
 export class GetCasinoGamesService extends ServiceBase {
-  get constraints () {
+  get constraints() {
     return constraints
   }
 
-  async run () {
+  static async run() {
     let { limit, pageNo, subCategoryId, search, providerId, deviceType, userId, ipAddress } = this.args
     let query = { isActive: true }
     let include = []
@@ -31,7 +31,6 @@ export class GetCasinoGamesService extends ServiceBase {
 
       if (subCategoryId && subCategoryId !== 'all') query = { ...query, id: subCategoryId }
       // else if (subCategoryId !== 'all') throw new AppError(Errors.SUB_CATEGORY_REQUIRED)
-      console.log("=====================")
       if (search) searchByName = filterByGameName(query, search)
       if (providerId) {
         providerId = JSON.parse(providerId)
@@ -51,7 +50,7 @@ export class GetCasinoGamesService extends ServiceBase {
       //   providers = { casinoProviderId: { [Op.notIn]: restricted.restrictedProviders } }
       // }
 
-      let casinoGameAttribute = ['id', 'orderId', 'casinoGameId', 'createdAt', 'name', 'casinoProviderId', 'devices', 'thumbnailUrl', 'returnToPlayer', 'demo', 'isFeatured', 'moreDetails' ]
+      let casinoGameAttribute = ['id', 'orderId', 'casinoGameId', 'createdAt', 'name', 'casinoProviderId', 'devices', 'thumbnailUrl', 'returnToPlayer', 'demo', 'isFeatured', 'moreDetails']
       if (userId) {
         include = [{
           model: db.CasinoFavoriteGame,
@@ -78,11 +77,11 @@ export class GetCasinoGamesService extends ServiceBase {
         }]
       })
 
-      casinoGames = casinoGames.rows.map( game => {
+      casinoGames = casinoGames.rows.map(game => {
         game.dataValues.CasinoGames = game.dataValues.CasinoGames.map(casinoGames => {
-          if(casinoGames.dataValues.CasinoFavoriteGame) {
-          delete casinoGames.dataValues.CasinoFavoriteGame
-          casinoGames.dataValues.isFavorite = true
+          if (casinoGames.dataValues.CasinoFavoriteGame) {
+            delete casinoGames.dataValues.CasinoFavoriteGame
+            casinoGames.dataValues.isFavorite = true
           } else {
             delete casinoGames.dataValues.CasinoFavoriteGame
             casinoGames.dataValues.isFavorite = false
@@ -91,7 +90,7 @@ export class GetCasinoGamesService extends ServiceBase {
         })
 
         return game
-       } )
+      })
 
       if (!casinoGames) {
         throw new AppError(Errors.CATEGORY_GAME_NOT_FOUND)
@@ -99,10 +98,10 @@ export class GetCasinoGamesService extends ServiceBase {
 
       if (casinoGames.count && casinoGames.rows.length) casinoGames.gameSubCategoryId = casinoGames.rows[0].gameSubCategoryId
 
-      return { casinoGames, message: SUCCESS_MSG.GET_SUCCESS }
+      return { casinoGames }
     } catch (error) {
       console.log(error)
-      this.addError('InternalServerErrorType', error)
+      this.handleError('InternalServerErrorType', error)
     }
   }
 }

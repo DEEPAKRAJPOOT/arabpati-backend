@@ -19,8 +19,8 @@ import WagerAndResultService from '@src/services/callback/gsoft/wagerAndResult.s
 export class CasinoController {
   static async getGameCategory(req, res, next) {
     try {
-      const { result, successful, errors } = await GetGameCategoryService.execute({ ...req.body, ...req.query })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetGameCategoryService.execute({ ...req.body, ...req.query })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -28,10 +28,8 @@ export class CasinoController {
 
   static async getCasinoGames(req, res, next) {
     try {
-      console.log("getCasinoGamesgetCasinoGamesgetCasinoGamesgetCasinoGames")
-      const { result, successful, errors } = await GetCasinoGamesService.execute({ ...req.query, ...req.body, userId: userId(req), ipAddress: userIP(req) })
-      console.log("getCasinoGamesgetCasinoGamesgetCasinoGamesgetCasinoGames==============")
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data  = await GetCasinoGamesService.execute({ ...req.query, ...req.body, userId: userId(req), ipAddress: userIP(req) })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -39,8 +37,8 @@ export class CasinoController {
 
   static async getSubCategoryGames(req, res, next) {
     try {
-      const { result, successful, errors } = await GetSubCategoryGameService.execute({ ...req.query, ...req.body, userId: userId(req), ipAddress: userIP(req) })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetSubCategoryGameService.execute({ ...req.query, ...req.body, userId: userId(req), ipAddress: userIP(req) })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -48,8 +46,8 @@ export class CasinoController {
 
   static async getGameProvider(req, res, next) {
     try {
-      const { result, successful, errors } = await GetGameProvidersService.execute({ ...req.query, ...req.body, userId: userId(req) })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetGameProvidersService.execute({ ...req.query, ...req.body, userId: userId(req) })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -57,8 +55,8 @@ export class CasinoController {
 
   static async addFavoriteGame(req, res, next) {
     try {
-      const { result, successful, errors } = await AddFavoriteGameService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await AddFavoriteGameService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -66,8 +64,8 @@ export class CasinoController {
 
   static async removeFavoriteGame(req, res, next) {
     try {
-      const { result, successful, errors } = await RemoveFavoriteGameService.execute({ ...req.body, ...req.query })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await RemoveFavoriteGameService.execute({ ...req.body, ...req.query })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -75,8 +73,8 @@ export class CasinoController {
 
   static async getFavoriteGame(req, res, next) {
     try {
-      const { result, successful, errors } = await GetFavoriteGamesService.execute({ ...req.body, ...req.query, })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetFavoriteGamesService.execute({ ...req.body, ...req.query, })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -84,8 +82,8 @@ export class CasinoController {
 
   static async getCasinoTransactions(req, res, next) {
     try {
-      const { result, successful, errors } = await GetCasinoTransactionService.execute({ ...req.body, ...req.query })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetCasinoTransactionService.execute({ ...req.body, ...req.query })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -93,8 +91,8 @@ export class CasinoController {
 
   static async getAllGames(req, res, next) {
     try {
-      const { result, successful, errors } = await GetAllGamesService.execute({ ...req.query, ...req.body, userId: userId(req), ipAddress: userIP(req) })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetAllGamesService.execute({ ...req.query, ...req.body, userId: userId(req), ipAddress: userIP(req) })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -137,8 +135,8 @@ export class CasinoController {
 
     if (gameDetails?.CasinoProvider?.CasinoAggregator?.name === PRAGMATIC_PLAY.GAME_PROVIDER) {
       try {
-        const { result, successful, errors } = await PragmaticGameUrlService.execute({ ...req.query, gameId: gameDetails.casinoGameId })
-        sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+        const data = await PragmaticGameUrlService.execute({ ...req.query, gameId: gameDetails.casinoGameId })
+        sendResponse({ req, res, next }, data)
       } catch (error) {
         next(error)
       }
@@ -147,8 +145,8 @@ export class CasinoController {
 
   static async getLeaderBoardDetails(req, res, next) {
     try {
-      const { result, successful, errors } = await GetLeaderBoardDetails.execute({ ...req.body, ...req.query })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetLeaderBoardDetails.execute({ ...req.body, ...req.query })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -159,8 +157,8 @@ export class CasinoController {
 export class GsoftCasinoController {
   static async startGame(req, res, next) {
     try {
-      const { result, successful, errors } = await StartGameService.execute({ ...req.query, ...req.body })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await StartGameService.execute({ ...req.query, ...req.body })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -169,27 +167,27 @@ export class GsoftCasinoController {
   static async casinoCallback(req, res, next) {
     try {
       if (req.query.request === GSOFT_CALLBACK_METHODS.GET_ACCOUNT) {
-        const { result, successful, errors } = await GetAccountService.execute(req.query)
+        const data = await GetAccountService.execute(req.query)
         sendGSoftResponse({ req, res, next }, { result, successful, serviceErrors: errors })
       }
       if (req.query.request === GSOFT_CALLBACK_METHODS.GET_BALANCE) {
-        const { result, successful, errors } = await GetBalanceService.execute(req.query)
+        const data = await GetBalanceService.execute(req.query)
         sendGSoftResponse({ req, res, next }, { result, successful, serviceErrors: errors })
       }
       if (req.query.request === GSOFT_CALLBACK_METHODS.WAGER) {
-        const { result, successful, errors } = await PlaceBetService.execute(req.query)
+        const data = await PlaceBetService.execute(req.query)
         sendGSoftResponse({ req, res, next }, { result, successful, serviceErrors: errors })
       }
       if (req.query.request === GSOFT_CALLBACK_METHODS.RESULT) {
-        const { result, successful, errors } = await ResultService.execute(req.query)
+        const data = await ResultService.execute(req.query)
         sendGSoftResponse({ req, res, next }, { result, successful, serviceErrors: errors })
       }
       if (req.query.request === GSOFT_CALLBACK_METHODS.ROLLBACK) {
-        const { result, successful, errors } = await RollbackService.execute(req.query)
+        const data = await RollbackService.execute(req.query)
         sendGSoftResponse({ req, res, next }, { result, successful, serviceErrors: errors })
       }
       if (req.query.request === GSOFT_CALLBACK_METHODS.WAGERANDRESULT) {
-        const { result, successful, errors } = await WagerAndResultService.execute(req.query)
+        const data = await WagerAndResultService.execute(req.query)
         sendGSoftResponse({ req, res, next }, { result, successful, serviceErrors: errors })
       }
     } catch (error) {

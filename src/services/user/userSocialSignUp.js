@@ -71,7 +71,7 @@ export class UserSocialSignUpService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     let kycStatus
     let {
       firstName, lastName, email, password, phone, phoneCode, gender, dateOfBirth,

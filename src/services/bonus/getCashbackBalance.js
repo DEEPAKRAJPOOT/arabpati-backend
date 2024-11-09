@@ -23,7 +23,7 @@ export class GetCashbackBalanceService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { user } = this.args
     let cashback = 0
 

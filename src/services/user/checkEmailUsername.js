@@ -25,7 +25,7 @@ export class CheckUniqueEmailUsername extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     let { email, username } = this.args
 
     try {

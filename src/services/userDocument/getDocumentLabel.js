@@ -24,7 +24,7 @@ export class GetDocumentLabelService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { user } = this.args
 
     try {

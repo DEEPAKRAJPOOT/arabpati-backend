@@ -7,8 +7,8 @@ import { sendResponse } from '@src/helpers/response.helpers'
 export default class DocumentController {
   static async getDocumentLabels (req, res, next) {
     try {
-      const { result, successful, errors } = await GetDocumentLabelService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetDocumentLabelService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -16,8 +16,8 @@ export default class DocumentController {
 
   static async getUserDocument (req, res, next) {
     try {
-      const { result, successful, errors } = await GetUserDocumentService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetUserDocumentService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -31,8 +31,8 @@ export default class DocumentController {
         return next(InvaildFileErrorType)
       }
 
-      const { result, successful, errors } = await UpdateDocumentService.execute({ ...req.body, document: req.file })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await UpdateDocumentService.execute({ ...req.body, document: req.file })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }

@@ -28,7 +28,7 @@ export class UpdateDocumentService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { document, user, documentLabelId, level } = this.args
     // const transaction = this.context.sequelizeTransaction
     try {

@@ -4,25 +4,12 @@ import BaseError from '@src/errors/base.error'
 import { extractErrorAttributes } from '@src/utils/error.utils'
 import { GSOFT_STATUS } from '@src/utils/constants/casino.constants'
 
-export const sendResponse = ({ req, res, next }, { successful, result, serviceErrors, defaultError }) => {
-  if (successful && !_.isEmpty(result)) {
-    res.payload = { data: result, errors: [] }
+export const sendResponse = ({ req, res, next }, data) => {
+  if (data && !_.isEmpty(data)) {
+    res.payload = { data, errors: [] }
     next()
   } else {
-    if (!_.isEmpty(serviceErrors)) {
-      let responseErrors = extractErrorAttributes(serviceErrors).map(errorAttr => errorTypes[errorAttr] || errorAttr)
-
-      if (responseErrors[0].errorCode === 3067 || responseErrors[0].errorCode === 3068) {
-        const dataObject = Object.values(serviceErrors)[0]
-        const errMsg = Object.values(dataObject)[0].split('Type ')[1]
-
-        responseErrors = { ...responseErrors[0], description: responseErrors[0].description + errMsg }
-      }
-
-      return next(responseErrors)
-    }
-    const responseError = new BaseError({ ...defaultError })
-    next(responseError)
+    next(Errors.INTERNAL_ERROR)
   }
 }
 

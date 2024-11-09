@@ -21,7 +21,7 @@ export class GetCashbackBonusService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { userId, tenantId, ipAddress } = this.args
     let cashbackDetails, country, query
 

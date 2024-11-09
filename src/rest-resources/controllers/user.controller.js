@@ -27,8 +27,8 @@ export default class UserController {
   // =========================== tg-casino ================================//
   static async getAuthToken(req, res, next) {
     try {
-      const { result, successful, errors } = await GetAuthTokenService.execute({ ...req.query, ...req.body })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetAuthTokenService.execute({ ...req.query, ...req.body })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -36,8 +36,8 @@ export default class UserController {
 
   static async getUserDetails(req, res, next) {
     try {
-      const { result, successful, errors } = await GetUserDetailsService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetUserDetailsService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -45,8 +45,8 @@ export default class UserController {
 
   static async setDefaultWallet(req, res, next) {
     try {
-      const { result, successful, errors } = await SetDefaultWalletService.execute(req.body, req.context)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await SetDefaultWalletService.execute(req.body, req.context)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -54,8 +54,8 @@ export default class UserController {
 
   static async updateUserDetails(req, res, next) {
     try {
-      const { result, successful, errors } = await UpdateUserService.execute(req.body, req.context)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await UpdateUserService.execute(req.body, req.context)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -70,8 +70,8 @@ export default class UserController {
 
   static async checkEmailUsername(req, res, next) {
     try {
-      const { result, successful, errors } = await CheckUniqueEmailUsername.execute({ ...req.query, ...req.body })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await CheckUniqueEmailUsername.execute({ ...req.query, ...req.body })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -95,8 +95,8 @@ export default class UserController {
 
   static async userSignUp(req, res, next) {
     try {
-      const { result, successful, errors } = await UserSignUpService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await UserSignUpService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -104,9 +104,9 @@ export default class UserController {
 
   // static async socialSignUp (req, res, next) {
   //   try {
-  //     const { result, successful, errors } = await UserSocialSignUpService.execute(req.body)
+  //     const data = await UserSocialSignUpService.execute(req.body)
   //     if (!successful) {
-  //       sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+  //       sendResponse({ req, res, next }, data)
   //     }
   //     req.next = next
   //     await getLoginToken(req, res, next)
@@ -119,8 +119,8 @@ export default class UserController {
 
   static async uploadImage(req, res, next) {
     try {
-      const { result, successful, errors } = await UploadImagesService.execute({ ...req.body, file: req.file })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await UploadImagesService.execute({ ...req.body, file: req.file })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -134,8 +134,8 @@ export default class UserController {
     }
 
     try {
-      const { result, successful, errors } = await UploadProfileImageService.execute({ ...req.body, profileImage: req.file })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await UploadProfileImageService.execute({ ...req.body, profileImage: req.file })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -143,8 +143,8 @@ export default class UserController {
 
   static async removeProfileImage(req, res, next) {
     try {
-      const { result, successful, errors } = await RemoveProfileImageService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await RemoveProfileImageService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -152,8 +152,8 @@ export default class UserController {
 
   static async getWithdrawRequests(req, res, next) {
     try {
-      const { result, successful, errors } = await GetWithdrawRequestsService.execute({ ...req.body, ...req.query })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetWithdrawRequestsService.execute({ ...req.body, ...req.query })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -161,8 +161,8 @@ export default class UserController {
 
   static async cancelWithdrawRequest(req, res, next) {
     try {
-      const { result, successful, errors } = await CancelWithdrawRequestService.execute(req.body, req.context)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await CancelWithdrawRequestService.execute(req.body, req.context)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       await req.transaction.rollback()
       next(error)
@@ -171,8 +171,8 @@ export default class UserController {
 
   static async getUserTransactions(req, res, next) {
     try {
-      const { result, successful, errors } = await GetUserTransactionsService.execute({ ...req.body, ...req.query })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetUserTransactionsService.execute({ ...req.body, ...req.query })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -180,8 +180,8 @@ export default class UserController {
 
   static async setDisableUntil(req, res, next) {
     try {
-      const { result, successful, errors } = await SetDisableUntilService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await SetDisableUntilService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -189,8 +189,8 @@ export default class UserController {
 
   static async setDailyLimit(req, res, next) {
     try {
-      const { result, successful, errors } = await SetDailyLimitService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await SetDailyLimitService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -198,8 +198,8 @@ export default class UserController {
 
   static async setLossLimit(req, res, next) {
     try {
-      const { result, successful, errors } = await SetLossLimitService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await SetLossLimitService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -207,8 +207,8 @@ export default class UserController {
 
   static async setDepositLimit(req, res, next) {
     try {
-      const { result, successful, errors } = await SetDepositLimitService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await SetDepositLimitService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -216,8 +216,8 @@ export default class UserController {
 
   static async getLimitTable(req, res, next) {
     try {
-      const { result, successful, errors } = await GetLimitTableService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetLimitTableService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -225,8 +225,8 @@ export default class UserController {
 
   static async setTimeLimit(req, res, next) {
     try {
-      const { result, successful, errors } = await SetTimeLimitService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await SetTimeLimitService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -234,9 +234,9 @@ export default class UserController {
 
   static async verifyEmail(req, res, next) {
     try {
-      const { result, successful, errors } = await VerifyEmailService.execute(req.query, req.context)
+      const data = await VerifyEmailService.execute(req.query, req.context)
       if (successful && result.link) return res.redirect(result.link)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -244,8 +244,8 @@ export default class UserController {
 
   static async changePassword(req, res, next) {
     try {
-      const { result, successful, errors } = await ChangePasswordService.execute(req.body, req.context)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await ChangePasswordService.execute(req.body, req.context)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -253,8 +253,8 @@ export default class UserController {
 
   static async refreshEmailToken(req, res, next) {
     try {
-      const { result, successful, errors } = await RefreshEmailTokenService.execute({ ...req.body, ...req.query }, req.context)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await RefreshEmailTokenService.execute({ ...req.body, ...req.query }, req.context)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -262,8 +262,8 @@ export default class UserController {
 
   static async forgetPassword(req, res, next) {
     try {
-      const { result, successful, errors } = await ForgetPasswordService.execute({ ...req.body, ...req.query, origin: req.headers?.origin }, req.context)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await ForgetPasswordService.execute({ ...req.body, ...req.query, origin: req.headers?.origin }, req.context)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -271,8 +271,8 @@ export default class UserController {
 
   static async verifyForgetPassword(req, res, next) {
     try {
-      const { result, successful, errors } = await VerifyForgetPasswordService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await VerifyForgetPasswordService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -280,8 +280,8 @@ export default class UserController {
 
   static async getLoyaltyDetails(req, res, next) {
     try {
-      const { result, successful, errors } = await GetLoyaltyDetailsService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetLoyaltyDetailsService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -289,8 +289,8 @@ export default class UserController {
 
   static async getCurrentWinners(req, res, next) {
     try {
-      const { result, successful, errors } = await GetCurrentWinnerService.execute({ ...req.body, ...req.query })
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetCurrentWinnerService.execute({ ...req.body, ...req.query })
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -298,8 +298,8 @@ export default class UserController {
 
   static async cancelFreespins(req, res, next) {
     try {
-      const { result, successful, errors } = await CancelFreeSpinService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await CancelFreeSpinService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -307,8 +307,8 @@ export default class UserController {
 
   static async walletAmount(req, res, next) {
     try {
-      const { result, successful, errors } = await GetWalletAmountService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await GetWalletAmountService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -316,8 +316,8 @@ export default class UserController {
 
   static async updateCurrencyCode(req, res, next) {
     try {
-      const { result, successful, errors } = await UpdateUserCurrencyService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await UpdateUserCurrencyService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -325,8 +325,8 @@ export default class UserController {
 
   static async updateSelfExclusion(req, res, next) {
     try {
-      const { result, successful, errors } = await UpdateSelfExclusionService.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await UpdateSelfExclusionService.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }
@@ -334,8 +334,8 @@ export default class UserController {
 
   static async updateGhostMode(req, res, next) {
     try {
-      const { result, successful, errors } = await UpdateGhostMode.execute(req.body)
-      sendResponse({ req, res, next }, { result, successful, serviceErrors: errors })
+      const data = await UpdateGhostMode.execute(req.body)
+      sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)
     }

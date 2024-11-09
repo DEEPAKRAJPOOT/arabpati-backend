@@ -19,7 +19,7 @@ export class UpdateSelfExclusionService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { id, selfExclusion } = this.args
     try {
       const selfExclusionUpdatedAt = new Date().getTime()

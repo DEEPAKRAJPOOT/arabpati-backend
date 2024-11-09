@@ -21,7 +21,7 @@ export class UpdateGhostMode extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { id, isGhostMode } = this.args
 
     try {

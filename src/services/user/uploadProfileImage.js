@@ -19,7 +19,7 @@ export class UploadProfileImageService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { user, profileImage } = this.args
     let key
 

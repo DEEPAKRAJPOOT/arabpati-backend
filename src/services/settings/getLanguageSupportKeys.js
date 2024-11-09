@@ -20,7 +20,7 @@ export class GetLanguageSupportService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { language = 'EN', userId } = this.args
 
     try {

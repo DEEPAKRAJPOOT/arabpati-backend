@@ -29,7 +29,7 @@ export class VerifyEmailService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { emailToken } = this.args
     let emailTokenData
     const transaction = this.context.sequelizeTransaction

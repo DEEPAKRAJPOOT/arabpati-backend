@@ -24,7 +24,7 @@ export class GetCmsPageService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     let { cmsPageId, cmsSlug, language } = this.args
 
     try {

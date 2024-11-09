@@ -16,7 +16,7 @@ export class GetBannersService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { key } = this.args
     try {
       let query

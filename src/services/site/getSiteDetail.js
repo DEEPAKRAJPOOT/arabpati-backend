@@ -6,7 +6,7 @@ import { SUCCESS_MSG } from '@src/utils/success'
 import ServiceBase from '@src/libs/serviceBase'
 
 export class SiteDetailService extends ServiceBase {
-  async run () {
+  static async run () {
     try {
       const tenantDetail = await getOne({
         model: db.GlobalSetting,

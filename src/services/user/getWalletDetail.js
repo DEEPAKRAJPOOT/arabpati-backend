@@ -19,7 +19,7 @@ export class GetWalletAmountService extends ServiceBase {
     return constraints
   }
 
-  async run () {
+  static async run () {
     const { id } = this.args
 
     try {

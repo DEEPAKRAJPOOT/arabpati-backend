@@ -5,7 +5,7 @@ import ServiceBase from '@src/libs/serviceBase'
 import { SUCCESS_MSG } from '@src/utils/success'
 
 export class GetAllCountriesService extends ServiceBase {
-  async run () {
+  static async run () {
     try {
       const countries = await db.Country.findAndCountAll({
         where: { status: true },

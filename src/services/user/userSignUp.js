@@ -1,40 +1,44 @@
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
-import Logger from '@src/libs/logger'
-import ServiceBase from '@src/libs/serviceBase'
+// import Logger from '@src/libs/logger'
+import { AppError } from '@src/errors/app.error'
+import { Errors } from '@src/errors/errorCodes'
+import BaseHandler from '@src/libs/serviceBase'
 import ShortUniqueId from 'short-unique-id'
 import { AddReferralBonusService } from '../bonus/addReferralBonus'
+import { encryptPassword } from '@src/utils/common'
+import { createAccessToken } from '@src/helpers/authentication.helpers'
 
 const constraints = ajv.compile({
   type: 'object',
   properties: {
     firstName: { type: 'string', maxLength: 50 },
     lastName: { type: 'string', maxLength: 50 },
-    telegramId: { type: 'number' },
+    password: { type: 'string', minLength: 6 },
     language: { type: 'string', default: 'EN' },
     username: { type: 'string' },
     // referralCode: { type: 'string' },
     referralCode: { type: ['string', 'null'] }
   },
-  required: ['telegramId']
+  required: ['username', 'password']
 })
 
-export class UserSignUpService extends ServiceBase {
+export class UserSignUpService extends BaseHandler {
   get constraints() {
     return constraints
   }
 
-  async run() {
-    let { firstName, lastName, language, username, telegramId, referralCode } = this.args
+  static async run() {
+    let { firstName, lastName, language, username, password, referralCode } = this.args
     let refParentId
-    const transaction = await db.sequelize.transaction()
+    const transaction = await this.context.sequelizeTransaction
     try {
       const checkUsername = await db.User.findOne({
-        where: { telegramId: String(telegramId) },
+        where: { username },
         attributes: ['username', 'userId'],
         transaction
       })
-      if (checkUsername) return
+      if (checkUsername) return new AppError(Errors.USER_ALREADY_EXISTS)
 
       const currencies = (await db.Currency.findAll({
         where: { isActive: true },
@@ -60,9 +64,9 @@ export class UserSignUpService extends ServiceBase {
         refParentId = refUser?.userId
       }
       const uid = new ShortUniqueId({ length: 12 })
-      const createUser = await db.User.create(
+      const user = await db.User.create(
         {
-          telegramId,
+          password: encryptPassword(password),
           firstName,
           lastName,
           username,
@@ -76,15 +80,15 @@ export class UserSignUpService extends ServiceBase {
           include: { model: db.Wallet },
           transaction
         })
-      if (referralCode && refParentId) await AddReferralBonusService.execute({ user: createUser, transaction })
-
-      await transaction.commit()
-      return { createUser }
+      if (referralCode && refParentId) await AddReferralBonusService.execute({ user, transaction })
+      delete user.dataValues.password
+      const accessToken = await createAccessToken(user)
+      user.dataValues.token = accessToken
+      return { user }
     } catch (error) {
       console.log(error)
-      Logger.error("User signup error ", { message: error })
-      await transaction.rollback()
-      this.addError('InternalServerErrorType', error)
+      // Logger ("User signup error ", { message: error })
+      this.handleError(error)
     }
   }
 }

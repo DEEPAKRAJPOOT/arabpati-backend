@@ -11,7 +11,7 @@ export const createAccessToken = async (user) => {
         type: JWT_TOKEN_TYPES.LOGIN
     },
         config.get('jwt.tokenSecret'), {
-        expiresIn: config.get('jwt.tokenExpiry') 
+        expiresIn: config.get('jwt.tokenExpiry') * 100
     })
     await Redis.client.set(`${user.userId}:ACCESS_TOKEN`, accessToken, 'EX', config.get('jwt.tokenExpiry'))
     return accessToken

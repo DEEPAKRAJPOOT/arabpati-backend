@@ -2,7 +2,7 @@ import { Errors } from "@src/errors/errorCodes"
 import { AppError } from "@src/errors/app.error"
 import db from '@src/db/models'
 import ajv from '@src/libs/ajv'
-import ServiceBase from '@src/libs/serviceBase'
+import BaseHandler from '@src/libs/serviceBase'
 
 const schema = {
   type: 'object',
@@ -12,17 +12,17 @@ const schema = {
 
 const constraints = ajv.compile(schema)
 
-export class GetUserDetailsService extends ServiceBase {
+export class GetUserDetailsService extends BaseHandler {
   get constraints() {
     return constraints
   }
 
-  async run() {
+  static async run() {
     const userId = this.args.userId
     try {
       const user = await db.User.findOne({
         where: { userId },
-        attributes: ['userId', 'username', 'firstName', 'lastName', 'telegramId', 'createdAt', 'locale', 'dateOfBirth', 'referralCode'],
+        attributes: ['userId', 'username', 'firstName', 'lastName', 'createdAt', 'dateOfBirth', 'referralCode'],
         include: [{
           model: db.Wallet,
           attributes: ['amount', 'walletId', 'isPrimary'],
@@ -33,11 +33,11 @@ export class GetUserDetailsService extends ServiceBase {
         }],
         order: [[{ model: db.Wallet }, 'isPrimary', 'DESC']] // Place the order outside the include
       })
-      if (!user) throw new AppError(Errors.USER_NOT_EXISTS)
+      if (!user) return new AppError(Errors.USER_NOT_EXISTS)
 
       return user
     } catch (error) {
-      this.addError('InternalServerErrorType', error)
+      this.handleError(error)
     }
   }
 }

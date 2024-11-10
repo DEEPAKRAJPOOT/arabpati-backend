@@ -3,6 +3,7 @@ import * as errorTypes from '@src/libs/errorTypes'
 import BaseError from '@src/errors/base.error'
 import { extractErrorAttributes } from '@src/utils/error.utils'
 import { GSOFT_STATUS } from '@src/utils/constants/casino.constants'
+import { Errors } from '@src/errors/errorCodes'
 
 export const sendResponse = ({ req, res, next }, data) => {
   if (data && !_.isEmpty(data)) {

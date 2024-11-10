@@ -1,9 +1,9 @@
-import { RequestInputValidationErrorType } from '@src/libs/errorTypes'
+import { Errors } from '@src/errors/errorCodes'
 import BaseError from './base.error'
 
 export default class RequestInputValidationError extends BaseError {
   constructor (fields = {}) {
-    super(RequestInputValidationErrorType)
-    this.fields = fields
+    super(Errors.REQUEST_INPUT_VALIDATION_ERROR)
+    this.context = fields
   }
 }

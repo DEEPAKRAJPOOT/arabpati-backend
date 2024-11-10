@@ -76,10 +76,11 @@ export const InvalidCredentialsErrorType = {
 
 export const InvalidTokenErrorType = {
   name: 'InvalidToken',
-  statusCode: StatusCodes.UNAUTHORIZED,
+  httpStatusCode: StatusCodes.UNAUTHORIZED,
   isOperational: true,
-  description: 'Either access token not passed or it is expired',
-  errorCode: 3009
+  message: "Wrong access token",
+  explanation: 'Either access token not passed or it is expired',
+  code: 3009
 }
 
 export const InvalidSessionErrorType = {

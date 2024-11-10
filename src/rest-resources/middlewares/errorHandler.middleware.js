@@ -3,8 +3,6 @@ import { AppError, createError } from '@src/errors/app.error'
 import { Errors } from '@src/errors/errorCodes'
 import RequestInputValidationError from '@src/errors/requestInputValidation.error'
 
-
-
 /**
  *
  * @memberof Rest Middleware
@@ -14,8 +12,9 @@ import RequestInputValidationError from '@src/errors/requestInputValidation.erro
  * @param {import('express').Request} req
  * @param {import('express').Response} res
  * @param {import('express').NextFunction} next
- */
+*/
 export const errorHandlerMiddleware = (err, req, res, next) => {
+  console.log(next, "nnnnexxxxttt", err)
   let formatedError = err
   // Handle any other errors
   if (!(err instanceof AppError)) {
@@ -32,13 +31,11 @@ export const errorHandlerMiddleware = (err, req, res, next) => {
       message: 'Empty errors array passed',
       context: { traceId: req?.context?.traceId },
       fault: err.message,
-      context: err.context
+      context: err?.context
     })
-
   // Send the formatted error response
   res.status(err.httpStatusCode || 500).send({ data: {}, errors: formatedError.toResponse() })
 }
-
 
 // /**
 //  *

@@ -1,19 +1,19 @@
-import _ from 'lodash'
-import { AppError } from "@src/errors/app.error"
-import { Errors } from "@src/errors/errorCodes"
+import { AppError } from '@src/errors/app.error'
+import { Errors } from '@src/errors/errorCodes'
+import dayjs from 'dayjs'
 import { Logger } from './logger'
-import dayjs from "dayjs"
 
 /**
- * @class BusinessLogicBase
- * Base class for services handling business logic with centralized logging and error management.
- * @property {Object} args - Input parameters for the service.
- * @property {Object} context - Context data (e.g., user session info).
- * @property {Object} dbTransaction - Database transaction instance.
+ * @class BaseHandler
+ * A generic base class for handling execution workflows with centralized logging and error management.
+ * @property {Object} input - Input parameters for the handler.
+ * @property {Object} context - Contextual data (e.g., user session, database transaction).
+ * @property {Object} transaction - Database transaction instance.
  */
-export class BusinessLogicBase {
-  args         // Input parameters
-  context      // Context data (e.g., user session info)
+export class BaseHandler {
+  input // Input parameters
+  context // Contextual data (e.g., user session)
+  transaction // Database transaction instance
 
   /**
    * Main method to control the execution flow of the service.
@@ -27,12 +27,14 @@ export class BusinessLogicBase {
     /** @type {import("sequelize").TransactionOptions} */
     this.dbTransaction = context.sequelizeTransaction
     const startTime = dayjs()
-    const serviceName = this.name.toUpperCase()
+    const handlerName = this.name.toUpperCase()
+
+    Logger.info(`${handlerName} - Execution started`, { message: startTime })
 
     try {
-      Logger.info(`------------ ${serviceName} STARTED ------------`)
       const result = await this.run()
-      Logger.info(`------------ ${serviceName} COMPLETED IN ${dayjs().diff(startTime)}ms ------------`)
+      const duration = dayjs().diff(startTime)
+      Logger.info(`${handlerName} - Execution completed in ${duration} ms`)
       return result
     } catch (error) {
       console.log(error)
@@ -41,12 +43,12 @@ export class BusinessLogicBase {
   }
 
   /**
-   * Abstract method for implementing service-specific logic.
-   * Must be overridden by subclasses.
-   * @returns {Promise<*>} - Result of the service logic.
+   * Placeholder method to be implemented by subclasses for specific business logic.
+   * @returns {Promise<*>} - The result of the service logic.
+   * @throws Will throw an error if not implemented by subclass.
    */
   static async run () {
-    throw new Error('Run method not implemented')
+    throw new Error('The run() method must be implemented in subclass')
   }
 
   /**
@@ -54,19 +56,18 @@ export class BusinessLogicBase {
    * @param {Error} error - The error thrown during execution.
    */
   static async handleError (error) {
-    const serviceName = this.name
-    Logger.error(`[${serviceName}] Error: ${error.message}`)
-
+    const handlerName = this.name
     if (this.dbTransaction) {
       try {
         await this.dbTransaction.rollback()
-        Logger.error(`[${serviceName}] Transaction rolled back`)
+        Logger.warn(`[${handlerName}] - Transaction rolled back successfully`)
       } catch (rollbackError) {
-        Logger.error(`[${serviceName}] Rollback failed: ${rollbackError.message}`)
+        Logger.error(`[${handlerName}] - Transaction rollback failed`, { rollbackError })
       }
     }
 
     if (error instanceof AppError) {
+      console.log(error, "======AppErrorAppError")
       throw error
     }
 
@@ -74,4 +75,4 @@ export class BusinessLogicBase {
   }
 }
 
-export default BusinessLogicBase
+export default BaseHandler

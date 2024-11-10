@@ -78,7 +78,12 @@ export default class UserController {
   }
 
   static async userLogin(req, res, next) {
-    req.next = next
+    try {
+      const data = await GetAuthTokenService.execute({ ...req.query, ...req.body })
+      sendResponse({ req, res, next }, data)
+    } catch (error) {
+      next(error)
+    }
 
   }
 
@@ -95,7 +100,7 @@ export default class UserController {
 
   static async userSignUp(req, res, next) {
     try {
-      const data = await UserSignUpService.execute(req.body)
+      const data = await UserSignUpService.execute({ ...req.body }, req.context)
       sendResponse({ req, res, next }, data)
     } catch (error) {
       next(error)

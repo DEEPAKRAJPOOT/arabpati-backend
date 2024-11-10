@@ -13,15 +13,16 @@ const args = { mergeParams: true }
 const userRouter = express.Router(args)
 
 // Public Routes
+userRouter.route('/sign-up').post(contextMiddleware(true), UserController.userSignUp)
+userRouter.route('/login').post(contextMiddleware(false), UserController.userLogin)
+
 userRouter.route('/verify-email').get(contextMiddleware(true), UserController.verifyEmail)
 
-// userRouter.route('/login').post(contextMiddleware(false), UserController.userLogin)
 // tg-casino routes
 userRouter.route('/transactions').get(contextMiddleware(false), isUserAuthenticated, UserController.getUserTransactions)
 userRouter.route('/set-default').post(contextMiddleware(true), isUserAuthenticated, UserController.setDefaultWallet)
 userRouter.route('/').get(isUserAuthenticated, UserController.getUserDetails)
 
-// userRouter.route('/sign-up').post(contextMiddleware(false), UserController.userSignUp)
 
 userRouter.route('/logout').post(contextMiddleware(false), isUserAuthenticated, UserController.userLogout)
 userRouter.route('/update-user').put(contextMiddleware(true), isUserAuthenticated, UserController.updateUserDetails)

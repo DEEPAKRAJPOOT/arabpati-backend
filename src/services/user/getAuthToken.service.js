@@ -4,24 +4,15 @@ import db from '@src/db/models';
 import { createAccessToken } from '@src/helpers/authentication.helpers';
 import ajv from '@src/libs/ajv';
 import ServiceBase from '@src/libs/serviceBase';
+import { comparePassword } from "@src/utils/common";
 
 const schema = {
   type: 'object',
   properties: {
-    // query_id: { type: 'string' },
-    // user: {
-    //   type: 'object',
-    //   properties: {
-    //     first_name: { type: 'string' },
-    //     last_name: { type: 'string' },
-    //     telegramId: { type: 'string' },
-    //     language_code: { type: 'string' },
-    //     allows_write_to_pm: { type: 'boolean' }
-    //   },
-    //   // required: ['id', 'first_name', 'language_code', 'allows_write_to_pm']
-    // },
-    telegramId: { type: ['string', 'number'] },
-  }
+    username: { type: 'string' },
+    password: { type: 'string' },
+  },
+  required: ['username', 'password']
 };
 
 const constraints = ajv.compile(schema)
@@ -31,13 +22,12 @@ export class GetAuthTokenService extends ServiceBase {
     return constraints
   }
 
-  async run() {
-    // const webData = this.args.webData
-    const telegramId = this.args.telegramId
+  static async run() {
+    const { username, password } = this.args
     try {
       const user = await db.User.findOne({
-        where: { telegramId },
-        attributes: ['userId', 'username', 'firstName', 'lastName', 'telegramId', 'createdAt', 'locale', 'referralCode'],
+        where: { username },
+        attributes: ['userId', 'username', 'firstName', 'lastName', 'password', 'createdAt', 'referralCode'],
         include: {
           model: db.Wallet,
           attributes: ['amount', 'walletId'],
@@ -48,12 +38,13 @@ export class GetAuthTokenService extends ServiceBase {
         },
         order: [[{ model: db.Wallet }, 'isPrimary', 'DESC']]
       })
-      if (!user) throw new AppError(Errors.USER_NOT_EXISTS)
+      if (!user) return new AppError(Errors.USER_NOT_EXISTS)
+      if (!await comparePassword(password, user.password)) return new AppError(Errors.WRONG_PASSWORD_ERROR)
       const accessToken = await createAccessToken(user)
 
       return { user, accessToken }
     } catch (error) {
-      this.addError('InternalServerErrorType', error)
+      this.handleError(error)
     }
   }
 }

@@ -1,29 +1,14 @@
-import { Errors } from "@src/errors/errorCodes"
-import { AppError } from "@src/errors/app.error"
+import { Errors } from '@src/errors/errorCodes'
+import { AppError } from '@src/errors/app.error'
 import { Op } from 'sequelize'
 
-import ajv from '@src/libs/ajv'
 import db from '@src/db/models'
 import { getAll } from '../helper/crud'
 import { SUCCESS_MSG } from '@src/utils/success'
 import ServiceBase from '@src/libs/serviceBase'
 import { STATUS_VALUE } from '@src/utils/constant'
 
-const schema = {
-  type: 'object',
-  properties: {
-    user: { type: 'object' }
-  },
-  required: ['user']
-}
-
-const constraints = ajv.compile(schema)
-
 export class GetDocumentLabelService extends ServiceBase {
-  get constraints () {
-    return constraints
-  }
-
   static async run () {
     const { user } = this.args
 

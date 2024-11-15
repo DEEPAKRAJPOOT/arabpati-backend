@@ -1,24 +1,10 @@
-import { Errors } from "@src/errors/errorCodes"
-import { AppError } from "@src/errors/app.error"
+import { Errors } from '@src/errors/errorCodes'
+import { AppError } from '@src/errors/app.error'
 import db from '@src/db/models'
-import ajv from '@src/libs/ajv'
 import ServiceBase from '@src/libs/serviceBase'
 
-const constraints = ajv.compile({
-  type: 'object',
-  properties: {
-    casinoGameId: { type: 'number' },
-    userId: { type: 'number' }
-  },
-  required: ['casinoGameId', 'userId']
-})
-
 export class RemoveFavoriteGameService extends ServiceBase {
-  get constraints() {
-    return constraints
-  }
-
-  async run() {
+  async run () {
     const { casinoGameId, userId } = this.args
 
     try {

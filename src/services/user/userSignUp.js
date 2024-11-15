@@ -1,5 +1,4 @@
 import db from '@src/db/models'
-import ajv from '@src/libs/ajv'
 // import Logger from '@src/libs/logger'
 import { AppError } from '@src/errors/app.error'
 import { Errors } from '@src/errors/errorCodes'
@@ -9,27 +8,9 @@ import { AddReferralBonusService } from '../bonus/addReferralBonus'
 import { encryptPassword } from '@src/utils/common'
 import { createAccessToken } from '@src/helpers/authentication.helpers'
 
-const constraints = ajv.compile({
-  type: 'object',
-  properties: {
-    firstName: { type: 'string', maxLength: 50 },
-    lastName: { type: 'string', maxLength: 50 },
-    password: { type: 'string', minLength: 6 },
-    language: { type: 'string', default: 'EN' },
-    username: { type: 'string' },
-    // referralCode: { type: 'string' },
-    referralCode: { type: ['string', 'null'] }
-  },
-  required: ['username', 'password']
-})
-
 export class UserSignUpService extends BaseHandler {
-  get constraints() {
-    return constraints
-  }
-
-  static async run() {
-    let { firstName, lastName, language, username, password, referralCode } = this.args
+  static async run () {
+    const { firstName, lastName, language, username, password, referralCode } = this.args
     let refParentId
     const transaction = await this.context.sequelizeTransaction
     try {
@@ -74,7 +55,7 @@ export class UserSignUpService extends BaseHandler {
           referralCode: uid.rnd(),
           isEmailVerified: false,
           locale: language,
-          Wallets: walletObjects,
+          Wallets: walletObjects
         },
         {
           include: { model: db.Wallet },

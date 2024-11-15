@@ -1,25 +1,10 @@
-import { Errors } from "@src/errors/errorCodes"
-import { AppError } from "@src/errors/app.error"
-import ajv from '@src/libs/ajv'
+import { Errors } from '@src/errors/errorCodes'
+import { AppError } from '@src/errors/app.error'
 import db from '@src/db/models'
 import { SUCCESS_MSG } from '@src/utils/success'
 import ServiceBase from '@src/libs/serviceBase'
 
-const schema = {
-  type: 'object',
-  properties: {
-    id: { type: 'number' }
-  },
-  required: ['id']
-}
-
-const constraints = ajv.compile(schema)
-
 export class GetUserDocumentService extends ServiceBase {
-  get constraints () {
-    return constraints
-  }
-
   static async run () {
     const { id } = this.args
 

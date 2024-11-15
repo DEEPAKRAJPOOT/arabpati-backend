@@ -1,41 +1,15 @@
-import { Errors } from "@src/errors/errorCodes"
-import { AppError } from "@src/errors/app.error"
-import { Op, Sequelize } from 'sequelize'
+import { Errors } from '@src/errors/errorCodes'
+import { AppError } from '@src/errors/app.error'
+// import { Op, Sequelize } from 'sequelize'
+import { Op } from 'sequelize'
 
 import db from '@src/db/models'
-import ajv from '@src/libs/ajv'
 import ServiceBase from '@src/libs/serviceBase'
 import { SUCCESS_MSG } from '@src/utils/success'
 import { filterByGameSubCategory, getLocation, pageValidation } from '@src/utils/common'
 
-const schema = {
-  type: 'object',
-  properties: {
-    limit: { type: ['string', 'null'] },
-    pageNo: { type: ['string', 'null'] },
-    category: { type: ['string', 'null'] },
-    rating: {
-      type: ['string', 'null']
-    },
-    provider: { type: ['string', 'null'] },
-    search: { type: ['string', 'null'] },
-    isFeatured: { type: ['string', 'null'] },
-    userId: { type: ['number', 'null'] },
-    deviceType: { type: 'string' },
-    ipAddress: {
-      type: 'string'
-    }
-  }
-}
-
-const constraints = ajv.compile(schema)
-
 export class GetAllGamesService extends ServiceBase {
-  get constraints() {
-    return constraints
-  }
-
-  async run() {
+  async run () {
     let { limit, pageNo, rating, category, provider, search, userId, deviceType, ipAddress, isFeatured } = this.args
 
     try {
@@ -73,7 +47,7 @@ export class GetAllGamesService extends ServiceBase {
         },
         {
           model: db.CasinoCategory,
-          where: { isActive: true, },
+          where: { isActive: true },
           required: true,
           attributes: ['name']
         }
@@ -90,14 +64,13 @@ export class GetAllGamesService extends ServiceBase {
         casinoGameAttribute = [...casinoGameAttribute, [db.sequelize.literal('"CasinoFavoriteGame"."id" IS NOT NULL'), 'isFavorite']]
       }
 
-
       const categoryGames = await db.CasinoGame.findAndCountAll({
         where: { ...query },
         order: [['isFeatured', 'DESC'], ['orderId', 'ASC']],
         include,
         limit: size,
         offset: ((page - 1) * size),
-        attributes: casinoGameAttribute,
+        attributes: casinoGameAttribute
       })
 
       if (!categoryGames) {

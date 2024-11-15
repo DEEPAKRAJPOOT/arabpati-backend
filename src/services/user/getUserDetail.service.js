@@ -1,23 +1,10 @@
-import { Errors } from "@src/errors/errorCodes"
-import { AppError } from "@src/errors/app.error"
+import { Errors } from '@src/errors/errorCodes'
+import { AppError } from '@src/errors/app.error'
 import db from '@src/db/models'
-import ajv from '@src/libs/ajv'
 import BaseHandler from '@src/libs/serviceBase'
 
-const schema = {
-  type: 'object',
-  properties: { userId: { type: 'number' } },
-  required: ['userId']
-}
-
-const constraints = ajv.compile(schema)
-
 export class GetUserDetailsService extends BaseHandler {
-  get constraints() {
-    return constraints
-  }
-
-  static async run() {
+  static async run () {
     const userId = this.args.userId
     try {
       const user = await db.User.findOne({
@@ -29,7 +16,7 @@ export class GetUserDetailsService extends BaseHandler {
           include: {
             model: db.Currency,
             attributes: ['code']
-          },
+          }
         }],
         order: [[{ model: db.Wallet }, 'isPrimary', 'DESC']] // Place the order outside the include
       })

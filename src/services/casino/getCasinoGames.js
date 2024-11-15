@@ -1,27 +1,16 @@
-import { Errors } from "@src/errors/errorCodes"
-import { AppError } from "@src/errors/app.error"
+import { Errors } from '@src/errors/errorCodes'
+import { AppError } from '@src/errors/app.error'
 import { Op } from 'sequelize'
-
 import db from '@src/db/models'
-import ajv from '@src/libs/ajv'
 import ServiceBase from '@src/libs/serviceBase'
-import { SUCCESS_MSG } from '@src/utils/success'
-import { pageValidation, filterByGameName, getLocation } from '@src/utils/common'
-
-const schema = {
-  type: 'object',
-  required: ['ipAddress']
-}
-
-const constraints = ajv.compile(schema)
+// import { SUCCESS_MSG } from '@src/utils/success'
+// import { pageValidation, filterByGameName, getLocation } from '@src/utils/common'
+import { pageValidation, filterByGameName } from '@src/utils/common'
 
 export class GetCasinoGamesService extends ServiceBase {
-  get constraints() {
-    return constraints
-  }
-
-  static async run() {
-    let { limit, pageNo, subCategoryId, search, providerId, deviceType, userId, ipAddress } = this.args
+  static async run () {
+    // let { limit, pageNo, subCategoryId, search, providerId, deviceType, userId, ipAddress } = this.args
+    let { limit, pageNo, subCategoryId, search, providerId, deviceType, userId } = this.args
     let query = { isActive: true }
     let include = []
     let searchByName
@@ -50,7 +39,7 @@ export class GetCasinoGamesService extends ServiceBase {
       //   providers = { casinoProviderId: { [Op.notIn]: restricted.restrictedProviders } }
       // }
 
-      let casinoGameAttribute = ['id', 'orderId', 'casinoGameId', 'createdAt', 'name', 'casinoProviderId', 'devices', 'thumbnailUrl', 'returnToPlayer', 'demo', 'isFeatured', 'moreDetails']
+      const casinoGameAttribute = ['id', 'orderId', 'casinoGameId', 'createdAt', 'name', 'casinoProviderId', 'devices', 'thumbnailUrl', 'returnToPlayer', 'demo', 'isFeatured', 'moreDetails']
       if (userId) {
         include = [{
           model: db.CasinoFavoriteGame,

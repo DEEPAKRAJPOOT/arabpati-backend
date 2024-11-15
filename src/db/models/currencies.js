@@ -1,55 +1,29 @@
 'use strict'
-import { TYPE } from '@src/utils/constant'
 
-module.exports = (sequelize, DataTypes) => {
+module.exports = function (sequelize, DataTypes) {
   const Currency = sequelize.define('Currency', {
-    currencyId: {
-      autoIncrement: true,
+    id: {
       type: DataTypes.INTEGER,
-      allowNull: false,
+      autoIncrement: true,
       primaryKey: true
     },
-    name: {
-      type: DataTypes.STRING,
-      allowNull: false
-    },
-    isActive: {
-      type: DataTypes.BOOLEAN,
-      default: true
-    },
-    type: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
-      defaultValue: TYPE.FIAT_ID
-    },
     code: {
-      type: DataTypes.STRING,
-      allowNull: false
+      type: DataTypes.STRING(3),
+      allowNull: false,
+      unique: true
     },
-    isPrimary: {
-      type: DataTypes.BOOLEAN,
-      defaultValue: false
-    },
-    exchangeRate: {
-      type: DataTypes.DECIMAL,
-      allowNull: false
-    },
-    symbol: {
-      type: DataTypes.STRING(255),
+    name: {
+      type: DataTypes.STRING(50),
       allowNull: false
     }
   }, {
-    sequelize,
-    tableName: 'currencies',
-    schema: 'public',
     timestamps: true,
-    underscored: true
+    underscored: true,
+    tableName: 'currencies'
   })
-  Currency.associate = function (model) {
-    Currency.hasMany(model.Wallet, {
-      sourceKey: 'currencyId',
-      foreignKey: 'currencyId'
-    })
+
+  Currency.associate = (models) => {
+    Currency.hasMany(models.Wallet, { foreignKey: 'currencyId', onDelete: 'CASCADE' })
   }
 
   return Currency

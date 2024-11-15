@@ -1,9 +1,8 @@
-import { Errors } from "@src/errors/errorCodes"
-import { AppError } from "@src/errors/app.error"
+import { Errors } from '@src/errors/errorCodes'
+import { AppError } from '@src/errors/app.error'
 import Jwt from 'jsonwebtoken'
 
 import db from '@src/db/models'
-import ajv from '@src/libs/ajv'
 import config from '@src/configs/app.config'
 import { SUCCESS_MSG } from '@src/utils/success'
 import ServiceBase from '@src/libs/serviceBase'
@@ -14,21 +13,7 @@ import { sendEmail } from '../helper/email'
 // import { BONUS_TYPE, EMAIL_SUBJECTS, EMAIL_TEMPLATE_TYPES, BONUS_STATUS, ROLE, KEYS, AMOUNT_TYPE, TRANSACTION_TYPE, TRANSACTION_STATUS } from '@src/utils/constant'
 import { EMAIL_SUBJECTS, EMAIL_TEMPLATE_TYPES } from '@src/utils/constant'
 
-const schema = {
-  type: 'object',
-  properties: {
-    emailToken: { type: 'string' }
-  },
-  required: ['emailToken']
-}
-
-const constraints = ajv.compile(schema)
-
 export class VerifyEmailService extends ServiceBase {
-  get constraints () {
-    return constraints
-  }
-
   static async run () {
     const { emailToken } = this.args
     let emailTokenData
@@ -38,7 +23,7 @@ export class VerifyEmailService extends ServiceBase {
       try {
         emailTokenData = Jwt.verify(emailToken, config.get('jwt.emailTokenKey'))
         if (!emailTokenData) throw new AppError(Errors.INVALID_TOKEN)
-      } catch (error) {
+      } catch (ERROR) {
         throw new AppError(Errors.INVALID_TOKEN_ERROR_TYPE, ERROR)
       }
 

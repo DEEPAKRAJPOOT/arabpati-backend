@@ -1,31 +1,11 @@
 import { Op } from 'sequelize'
-import ajv from '@src/libs/ajv'
 import db from '@src/db/models'
 import ServiceBase from '@src/libs/serviceBase'
 import { SUCCESS_MSG } from '@src/utils/success'
 import { pageValidation } from '@src/utils/common'
-import { ACTION_TYPE } from '@src/utils/constants/casino.constants'
-
-
-const constraints = ajv.compile({
-  type: 'object',
-  properties: {
-    userId: { type: 'number' },
-    limit: { type: ['string', 'null'] },
-    pageNo: { type: ['string', 'null'] },
-    startDate: { type: ['string', 'null'] },
-    endDate: { type: ['string', 'null'] },
-    actionType: { enum: Object.values(ACTION_TYPE) },
-  },
-  required: ['userId']
-})
 
 export class GetCasinoTransactionService extends ServiceBase {
-  get constraints() {
-    return constraints
-  }
-
-  async run() {
+  async run () {
     const { limit, pageNo, userId, startDate, endDate, actionType } = this.args
 
     try {

@@ -1,33 +1,16 @@
-import { Errors } from "@src/errors/errorCodes"
-import { AppError } from "@src/errors/app.error"
+import { Errors } from '@src/errors/errorCodes'
+import { AppError } from '@src/errors/app.error'
 import { Op } from 'sequelize'
 import db from '@src/db/models'
-import ajv from '@src/libs/ajv'
 // import config from '@src/configs/app.config'
 import { uploadHuaweiImage } from '@src/utils/common'
 import ServiceBase from '@src/libs/serviceBase'
 import { SUCCESS_MSG } from '@src/utils/success'
-import { sendEmail } from '../helper/email'
-import { EMAIL_SUBJECTS, EMAIL_TEMPLATE_TYPES, STATUS } from '@src/utils/constant'
-
-const schema = {
-  type: 'object',
-  properties: {
-    user: { type: 'object' },
-    documentLabelId: { type: 'string' },
-    document: { type: 'object' },
-    level: { type: 'string', enum: ['2', '3', '4'] }
-
-  },
-  required: ['document', 'user', 'documentLabelId', 'level']
-}
-const constraints = ajv.compile(schema)
+// import { sendEmail } from '../helper/email'
+// import { EMAIL_SUBJECTS, EMAIL_TEMPLATE_TYPES, STATUS } from '@src/utils/constant'
+import { STATUS } from '@src/utils/constant'
 
 export class UpdateDocumentService extends ServiceBase {
-  get constraints () {
-    return constraints
-  }
-
   static async run () {
     const { document, user, documentLabelId, level } = this.args
     // const transaction = this.context.sequelizeTransaction
@@ -70,17 +53,17 @@ export class UpdateDocumentService extends ServiceBase {
 
       // await sendDynamicMail({ user: user, subject: EMAIL_SUBJECTS[user.locale].kycReceived || EMAIL_SUBJECTS.EN.kycReceived, successMsg: SUCCESS_MSG.EMAIL_SENT, dynamicEmail })
 
-      const userDetails = await db.User.findOne({
-        where: { userId: user.userId},
-        attributes: ['userId', 'email', 'locale']
-      })
+      // const userDetails = await db.User.findOne({
+      //   where: { userId: user.userId},
+      //   attributes: ['userId', 'email', 'locale']
+      // })
 
-      const mail = await sendEmail({
-        user: userDetails,
-        emailTemplate: EMAIL_TEMPLATE_TYPES.KYC_VERIFIED,
-        data: { subject: EMAIL_SUBJECTS[userDetails.locale].kycVerified || EMAIL_SUBJECTS.EN.kycVerified },
-        message: SUCCESS_MSG.EMAIL_SENT
-      })
+      // const mail = await sendEmail({
+      //   user: userDetails,
+      //   emailTemplate: EMAIL_TEMPLATE_TYPES.KYC_VERIFIED,
+      //   data: { subject: EMAIL_SUBJECTS[userDetails.locale].kycVerified || EMAIL_SUBJECTS.EN.kycVerified },
+      //   message: SUCCESS_MSG.EMAIL_SENT
+      // })
 
       return { documentData, success: true, message: SUCCESS_MSG.UPDATE_SUCCESS }
     } catch (error) {

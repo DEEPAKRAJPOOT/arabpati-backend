@@ -1,28 +1,12 @@
-import { Errors } from "@src/errors/errorCodes"
-import { AppError } from "@src/errors/app.error"
-import db from '@src/db/models';
-import { createAccessToken } from '@src/helpers/authentication.helpers';
-import ajv from '@src/libs/ajv';
-import ServiceBase from '@src/libs/serviceBase';
-import { comparePassword } from "@src/utils/common";
-
-const schema = {
-  type: 'object',
-  properties: {
-    username: { type: 'string' },
-    password: { type: 'string' },
-  },
-  required: ['username', 'password']
-};
-
-const constraints = ajv.compile(schema)
+import { Errors } from '@src/errors/errorCodes'
+import { AppError } from '@src/errors/app.error'
+import db from '@src/db/models'
+import { createAccessToken } from '@src/helpers/authentication.helpers'
+import ServiceBase from '@src/libs/serviceBase'
+import { comparePassword } from '@src/utils/common'
 
 export class GetAuthTokenService extends ServiceBase {
-  get constraints() {
-    return constraints
-  }
-
-  static async run() {
+  static async run () {
     const { username, password } = this.args
     try {
       const user = await db.User.findOne({

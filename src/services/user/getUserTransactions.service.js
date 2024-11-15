@@ -1,33 +1,12 @@
-import { Errors } from "@src/errors/errorCodes"
-import { AppError } from "@src/errors/app.error"
-import ajv from '@src/libs/ajv'
+import { Errors } from '@src/errors/errorCodes'
+import { AppError } from '@src/errors/app.error'
 import db from '@src/db/models'
 import { SUCCESS_MSG } from '@src/utils/success'
 import ServiceBase from '@src/libs/serviceBase'
 import { filterByDate, pageValidation } from '@src/utils/common'
 
-const schema = {
-  type: 'object',
-  properties: {
-    userId: { type: 'number' },
-    limit: { type: ['string', 'null'] },
-    pageNo: { type: ['string', 'null'] },
-    startDate: { type: ['string', 'null'] },
-    endDate: { type: ['string', 'null'] },
-    transactionType: { enum: ['bonus', 'deposit', 'withdraw', '', 'null', 'all', 'addMoney', 'removeMoney', 'addMoneyInternal', 'removeMoneyInternal', 'depositInternal', 'withdrawInternal', 'commision', 'bonusReferral'] },
-    search: { type: ['string', 'null'] }
-  },
-  required: ['userId']
-}
-
-const constraints = ajv.compile(schema)
-
 export class GetUserTransactionsService extends ServiceBase {
-  get constraints() {
-    return constraints
-  }
-
-  async run() {
+  async run () {
     const { limit, pageNo, userId, startDate, endDate, transactionType } = this.args
 
     try {

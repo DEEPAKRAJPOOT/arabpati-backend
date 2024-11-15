@@ -1,28 +1,16 @@
-import { Errors } from "@src/errors/errorCodes"
-import { AppError } from "@src/errors/app.error"
+import { Errors } from '@src/errors/errorCodes'
+import { AppError } from '@src/errors/app.error'
 import db from '@src/db/models'
-import ajv from '@src/libs/ajv'
 import ServiceBase from '@src/libs/serviceBase'
-import { TRANSACTION_TYPE } from '@src/utils/constant'
-import { BONUS_TYPE, BONUS_STATUS, USER_BONUS_STATUS_VALUES } from '@src/utils/constants/bonus.constants'
-import { SUCCESS_MSG } from '@src/utils/success'
-import { Op, Sequelize } from 'sequelize'
-
-const constraints = ajv.compile({
-  type: 'object',
-  properties: {
-    userId: { type: 'number' },
-    bonusId: { type: 'string' }
-  },
-  required: ['userId', 'bonusId']
-})
+// import { TRANSACTION_TYPE } from '@src/utils/constant'
+// import { BONUS_TYPE, BONUS_STATUS, USER_BONUS_STATUS_VALUES } from '@src/utils/constants/bonus.constants'
+import { BONUS_STATUS, USER_BONUS_STATUS_VALUES } from '@src/utils/constants/bonus.constants'
+// import { SUCCESS_MSG } from '@src/utils/success'
+// import { Op, Sequelize } from 'sequelize'
+import { Op } from 'sequelize'
 
 export class AvailBonusService extends ServiceBase {
-  get constraints() {
-    return constraints
-  }
-
-  async run() {
+  async run () {
     const { userId, bonusId } = this.args
     const transaction = this.context.sequelizeTransaction
 

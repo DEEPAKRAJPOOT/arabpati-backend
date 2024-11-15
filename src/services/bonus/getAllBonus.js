@@ -1,28 +1,11 @@
 
 import db from '@src/db/models'
-import ajv from '@src/libs/ajv'
 import ServiceBase from '@src/libs/serviceBase'
 import { pageValidation } from '@src/utils/common'
-import { BONUS_TYPE } from '@src/utils/constants/bonus.constants'
 import { SUCCESS_MSG } from '@src/utils/success'
 
-const constraints = ajv.compile({
-  type: 'object',
-  properties: {
-    userId: { type: 'number' },
-    limit: { type: 'string', default: 10 },
-    pageNo: { type: 'string', default: 1 },
-    bonusType: { enum: Object.values(BONUS_TYPE) }
-  }
-})
-
-
 export class GetAllBonusService extends ServiceBase {
-  get constraints() {
-    return constraints
-}
-
-  async run() {
+  async run () {
     const { limit, pageNo, bonusType } = this.args
 
     try {
@@ -36,7 +19,7 @@ export class GetAllBonusService extends ServiceBase {
         order: [['createdAt', 'ASC']],
         limit: size,
         offset: ((page - 1) * size),
-        include:{
+        include: {
           model: db.UserBonus,
           attributes: ['id'],
           as: 'userBonus',

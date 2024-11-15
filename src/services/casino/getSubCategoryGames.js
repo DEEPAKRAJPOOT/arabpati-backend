@@ -1,25 +1,13 @@
-import { Errors } from "@src/errors/errorCodes"
-import { AppError } from "@src/errors/app.error"
+import { Errors } from '@src/errors/errorCodes'
+import { AppError } from '@src/errors/app.error'
 import { Op } from 'sequelize'
 
 import db from '@src/db/models'
-import ajv from '@src/libs/ajv'
 import ServiceBase from '@src/libs/serviceBase'
 import { SUCCESS_MSG } from '@src/utils/success'
 import { pageValidation, filterByGameName } from '@src/utils/common'
 
-const schema = {
-  type: 'object',
-  required: []
-}
-
-const constraints = ajv.compile(schema)
-
 export class GetSubCategoryGameService extends ServiceBase {
-  get constraints () {
-    return constraints
-  }
-
   static async run () {
     let { limit, pageNo, subCategoryId, search, providerId, userId } = this.args
     let query = { isActive: true }
@@ -51,7 +39,7 @@ export class GetSubCategoryGameService extends ServiceBase {
       //   providers = { casinoProviderId: { [Op.notIn]: restricted.restrictedProviders } }
       // }
 
-     let attributes = ['id', 'orderId', 'casinoGameId', 'casinoCategoryId', 'name', 'thumbnailUrl', 'casinoProviderId', 'returnToPlayer', 'demo', 'devices', 'isFeatured', 'moreDetails']
+      let attributes = ['id', 'orderId', 'casinoGameId', 'casinoCategoryId', 'name', 'thumbnailUrl', 'casinoProviderId', 'returnToPlayer', 'demo', 'devices', 'isFeatured', 'moreDetails']
 
       if (userId) {
         include = [{
@@ -61,7 +49,7 @@ export class GetSubCategoryGameService extends ServiceBase {
           required: false
         }]
 
-        attributes = [ ...attributes, [db.Sequelize.literal('"CasinoFavoriteGame"."id" IS NOT NULL'), 'isFavorite'] ]
+        attributes = [...attributes, [db.Sequelize.literal('"CasinoFavoriteGame"."id" IS NOT NULL'), 'isFavorite']]
       }
 
       const casinoGames = await db.CasinoGame.findAndCountAll({

@@ -12,7 +12,7 @@ const schema = {
   required: ['user']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class RemoveProfileImageService extends ServiceBase {
   get constraints () {

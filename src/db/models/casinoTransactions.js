@@ -50,7 +50,7 @@ module.exports = (sequelize, DataTypes) => {
     },
     amountType: {
       type: DataTypes.INTEGER,
-      defaultValue: AMOUNT_TYPE.CASH
+      defaultValue: 'cash'
     },
     beforeBalance: {
       type: DataTypes.FLOAT,

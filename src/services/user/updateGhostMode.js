@@ -14,7 +14,7 @@ const schema = {
   required: ['id','isGhostMode']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class UpdateGhostMode extends ServiceBase {
   get constraints () {

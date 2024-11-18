@@ -12,7 +12,7 @@ const schema = {
   required: ['id', 'selfExclusion']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class UpdateSelfExclusionService extends ServiceBase {
   get constraints () {

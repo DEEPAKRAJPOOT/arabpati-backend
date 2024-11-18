@@ -10,7 +10,7 @@ module.exports = function (sequelize, DataTypes) {
     },
     name: {
       type: DataTypes.JSONB,
-      allowNull: false,
+      allowNull: false
     },
     isActive: {
       type: DataTypes.BOOLEAN,
@@ -18,11 +18,11 @@ module.exports = function (sequelize, DataTypes) {
     },
     createdAt: {
       type: DataTypes.DATE,
-      allowNull: false,
+      allowNull: false
     },
     updatedAt: {
       type: DataTypes.DATE,
-      allowNull: false,
+      allowNull: false
     }
   }, {
     sequelize,

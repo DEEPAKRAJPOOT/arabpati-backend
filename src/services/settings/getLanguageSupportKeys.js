@@ -13,7 +13,7 @@ const schema = {
   required: ['language']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class GetLanguageSupportService extends ServiceBase {
   get constraints () {

@@ -26,13 +26,13 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false
     }
   },
-    {
-      sequelize,
-      tableName: 'casino_providers',
-      schema: 'public',
-      timestamps: true,
-      underscored: true
-    })
+  {
+    sequelize,
+    tableName: 'casino_providers',
+    schema: 'public',
+    timestamps: true,
+    underscored: true
+  })
 
   CasinoProvider.associate = function (models) {
     CasinoProvider.belongsTo(models.CasinoGame, {

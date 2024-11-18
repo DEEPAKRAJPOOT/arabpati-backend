@@ -23,7 +23,7 @@ const schema = {
   }
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class GetLeaderBoardDetails extends ServiceBase {
   get constraints () {

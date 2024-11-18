@@ -52,7 +52,7 @@ module.exports = (sequelize, DataTypes) => {
       foreignKey: 'countryCode',
       sourceKey: 'code',
       as: 'users'
-    });
+    })
   }
 
   return Country

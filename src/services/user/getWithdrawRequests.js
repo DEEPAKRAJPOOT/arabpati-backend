@@ -36,7 +36,7 @@ const schema = {
   required: ['id']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class GetWithdrawRequestsService extends ServiceBase {
   get constraints () {

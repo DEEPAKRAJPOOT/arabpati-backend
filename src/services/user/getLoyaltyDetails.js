@@ -12,7 +12,7 @@ const schema = {
   required: ['user']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class GetLoyaltyDetailsService extends ServiceBase {
   get constraints () {

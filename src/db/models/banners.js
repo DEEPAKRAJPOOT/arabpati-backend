@@ -1,5 +1,5 @@
 'use strict'
-import { BANNER_TYPE } from "@src/utils/constants/public.constants"
+import { BANNER_TYPE } from '@src/utils/constants/public.constants'
 
 module.exports = (sequelize, DataTypes) => {
   const Banner = sequelize.define('Banner', {

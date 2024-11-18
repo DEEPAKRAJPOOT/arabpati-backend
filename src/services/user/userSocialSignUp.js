@@ -64,7 +64,7 @@ const schema = {
   required: ['email', 'password', 'signInType']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class UserSocialSignUpService extends ServiceBase {
   get constraints () {

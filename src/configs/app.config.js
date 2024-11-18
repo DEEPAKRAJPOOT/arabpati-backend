@@ -104,6 +104,7 @@ const config = convict({
       env: 'DB_SYNC'
     }
   },
+
   redis: {
     host: {
       default: 'localhost',
@@ -248,4 +249,4 @@ const config = convict({
 
 config.validate({ allowed: 'strict' })
 
-export default config
+module.exports = config

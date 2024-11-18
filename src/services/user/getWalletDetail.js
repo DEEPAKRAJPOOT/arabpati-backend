@@ -12,7 +12,7 @@ const schema = {
   required: ['id']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class GetWalletAmountService extends ServiceBase {
   get constraints () {

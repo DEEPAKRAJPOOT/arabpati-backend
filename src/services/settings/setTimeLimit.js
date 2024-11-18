@@ -19,7 +19,7 @@ const schema = {
   required: ['id', 'password', 'user', 'timeLimit', 'reset']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class SetTimeLimitService extends ServiceBase {
   get constraints () {

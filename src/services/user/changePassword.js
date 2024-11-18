@@ -24,7 +24,7 @@ const schema = {
   required: ['newPassword', 'password', 'user']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class ChangePasswordService extends ServiceBase {
   get constraints () {

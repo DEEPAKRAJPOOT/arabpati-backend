@@ -21,7 +21,7 @@ const schema = {
   required: ['id', 'password', 'user', 'type', 'portal']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class SetDisableUntilService extends ServiceBase {
   get constraints () {

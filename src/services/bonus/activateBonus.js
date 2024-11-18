@@ -23,7 +23,7 @@ const schema = {
   required: ['id', 'userBonusId', 'user']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class ActivateBonusService extends ServiceBase {
   get constraints () {

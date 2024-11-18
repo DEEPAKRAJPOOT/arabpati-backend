@@ -26,13 +26,13 @@ module.exports = (sequelize, DataTypes) => {
       defaultValue: true
     }
   },
-    {
-      sequelize,
-      tableName: 'casino_categories',
-      schema: 'public',
-      timestamps: true,
-      underscored: true
-    })
+  {
+    sequelize,
+    tableName: 'casino_categories',
+    schema: 'public',
+    timestamps: true,
+    underscored: true
+  })
 
   CasinoCategory.associate = function (model) {
     CasinoCategory.hasMany(model.CasinoGame, { as: 'CasinoGames', foreignKey: 'casinoCategoryId', onDelete: 'cascade' })

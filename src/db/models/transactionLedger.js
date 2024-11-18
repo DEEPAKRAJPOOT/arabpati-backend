@@ -1,45 +1,70 @@
 'use strict'
 
+import { LEDGER_TRANSACTION_TYPES, LEDGER_TYPES } from '@src/utils/constants/public.constants'
+
 module.exports = (sequelize, DataTypes) => {
-  const TransactionLedger = sequelize.define('TransactionLedger', {
-    transactionId: {
-      type: DataTypes.INTEGER,
-      primaryKey: true,
-      autoIncrement: true
-    },
-    userId: {
-      type: DataTypes.INTEGER,
-      allowNull: false
-    },
-    transactionType: {
-      type: DataTypes.ENUM(
-        'PURCHASE', 'REDEEM', 'CASINOBET', 'REFUND', 'WIN', 'BONUS_CASHED', 'BONUS_DEPOSIT'
-      ),
-      allowNull: false
-    },
-    module: {
-      type: DataTypes.ENUM('BANKING', 'CASINO'),
-      allowNull: false
-    },
-    // Stored field for totalAmount
-    totalAmount: {
-      type: DataTypes.DECIMAL(10, 2),
-      allowNull: false,
-      defaultValue: 0.00
-    },
-    createdAt: {
-      type: DataTypes.DATE,
-      defaultValue: DataTypes.NOW
+    const TransactionLedger = sequelize.define('TransactionLedger', {
+        ledgerId: {
+            type: DataTypes.INTEGER,
+            primaryKey: true,
+            autoIncrement: true
+        },
+        transactionId: {
+            type: DataTypes.INTEGER,
+            allowNull: false,
+            references: {
+                model: 'transactions',
+                key: 'transaction_id'
+            }
+        },
+        transactionType: {
+            type: DataTypes.ENUM(Object.values(LEDGER_TRANSACTION_TYPES)),
+            allowNull: false
+        },
+        walletId: {
+            type: DataTypes.INTEGER,
+            allowNull: false,
+            references: {
+                model: 'wallets',
+                key: 'id'
+            }
+        },
+        currencyCode: {
+            type: DataTypes.STRING(10),
+            allowNull: false,
+            references: {
+                model: 'currencies',
+                key: 'code'
+            }
+        },
+        amount: {
+            type: DataTypes.DECIMAL(10, 2),
+            allowNull: false
+        },
+        direction: {
+            type: DataTypes.ENUM(Object.values(LEDGER_TYPES)),
+            allowNull: false
+        },
+        createdAt: {
+            type: DataTypes.DATE,
+            defaultValue: DataTypes.NOW
+        },
+        updatedAt: {
+            type: DataTypes.DATE,
+            defaultValue: DataTypes.NOW
+        }
+    }, {
+        tableName: 'transaction_ledgers',
+        timestamps: false,
+        underscored: true
+    })
+
+    TransactionLedger.associate = (models) => {
+        TransactionLedger.belongsTo(models.Transaction, { foreignKey: 'transactionId' })
+        TransactionLedger.belongsTo(models.Wallet, { foreignKey: 'walletId' })
+        TransactionLedger.belongsTo(models.Currency, { foreignKey: 'currencyCode', targetKey: 'code' })
     }
-  }, {
-    tableName: 'transaction_ledger',
-    timestamps: false
-  })
 
-  TransactionLedger.associate = (models) => {
-    TransactionLedger.belongsTo(models.User, { foreignKey: 'userId' })
-    TransactionLedger.hasMany(models.TransactionLineItem, { foreignKey: 'transactionId' })
-  }
-
-  return TransactionLedger
+    return TransactionLedger
 }
+

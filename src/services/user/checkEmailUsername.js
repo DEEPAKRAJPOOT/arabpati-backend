@@ -18,7 +18,7 @@ const schema = {
   }
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class CheckUniqueEmailUsername extends ServiceBase {
   get constraints () {

@@ -21,7 +21,7 @@ const schema = {
   required: ['email']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class ForgetPasswordService extends ServiceBase {
   get constraints () {

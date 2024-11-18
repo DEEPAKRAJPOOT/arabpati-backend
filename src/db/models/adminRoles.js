@@ -1,7 +1,7 @@
 'use strict'
 module.exports = (sequelize, DataTypes) => {
   const AdminRole = sequelize.define('AdminRole', {
-    adminRoleId: {
+    roleId: {
       autoIncrement: true,
       type: DataTypes.INTEGER,
       allowNull: false,
@@ -11,9 +11,9 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.STRING,
       allowNull: false
     },
-    abbr: {
-      type: DataTypes.STRING,
-      allowNull: true
+    permission: {
+      type: DataTypes.JSONB,
+      allowNull: false
     },
     level: {
       type: DataTypes.SMALLINT,

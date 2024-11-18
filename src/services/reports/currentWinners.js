@@ -12,7 +12,7 @@ const schema = {
   }
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class GetCurrentWinnerService extends ServiceBase {
   get constraints () {

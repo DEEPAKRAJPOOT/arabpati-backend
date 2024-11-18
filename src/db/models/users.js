@@ -6,7 +6,7 @@ module.exports = function (sequelize, DataTypes) {
       autoIncrement: true,
       type: DataTypes.INTEGER,
       allowNull: false,
-      primaryKey: true,
+      primaryKey: true
     },
     username: {
       type: DataTypes.STRING,
@@ -30,7 +30,7 @@ module.exports = function (sequelize, DataTypes) {
     },
     password: {
       type: DataTypes.STRING,
-      allowNull: true
+      allowNull: false
     },
     phone: {
       type: DataTypes.STRING,
@@ -40,13 +40,17 @@ module.exports = function (sequelize, DataTypes) {
       type: DataTypes.DATE,
       allowNull: true
     },
+    isActive: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: true
+    },
     countryCode: {
       type: DataTypes.STRING,
       allowNull: true
     },
-    isActive: {
-      type: DataTypes.BOOLEAN,
-      defaultValue: true
+    signInType: {
+      type: DataTypes.STRING,
+      allowNull: true
     },
     lastLoginDate: {
       type: DataTypes.DATE,
@@ -76,10 +80,6 @@ module.exports = function (sequelize, DataTypes) {
       type: DataTypes.INTEGER,
       allowNull: true
     },
-    referralCode: {
-      type: DataTypes.STRING,
-      allowNull: true
-    },
     other: {
       type: DataTypes.JSONB,
       allowNull: true
@@ -94,13 +94,11 @@ module.exports = function (sequelize, DataTypes) {
   })
 
   User.associate = function (model) {
-    User.hasMany(model.Wallet, { foreignKey: 'ownerId', onDelete: 'cascade' })
+    User.hasMany(model.Wallet, { as: 'userWallet', foreignKey: 'userId', onDelete: 'cascade' })
     User.hasMany(model.CasinoFavoriteGame, { foreignKey: 'userId', onDelete: 'cascade' })
-    User.hasMany(model.UserBonus, { foreignKey: 'userId', onDelete: 'cascade' })
     User.hasMany(model.CasinoTransaction, { as: 'casinoTransactions', foreignKey: 'userId', onDelete: 'cascade' })
-    User.hasMany(model.TransactionBanking, { sourceKey: 'userId', foreignKey: 'targetId', as: 'transactionBanking' })
+    User.belongsTo(model.User, { foreignKey: 'refParentId', as: 'referrer' })
     User.hasOne(model.UserDetails, { foreignKey: 'userId', as: 'userDetails', constraints: false, onDelete: 'cascade' })
-    User.belongsTo(model.UserDepositAddress, { foreignKey: 'userId', onDelete: 'cascade' })
   }
 
   return User

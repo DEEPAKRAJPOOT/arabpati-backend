@@ -16,7 +16,7 @@ const schema = {
   },
   required: ['user']
 }
-const constraints = ajv.compile(schema)
+
 
 export class GetCashbackBalanceService extends ServiceBase {
   get constraints () {

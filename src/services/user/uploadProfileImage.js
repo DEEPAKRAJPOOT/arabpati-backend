@@ -12,7 +12,7 @@ const schema = {
   required: ['user', 'profileImage']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class UploadProfileImageService extends ServiceBase {
   get constraints () {

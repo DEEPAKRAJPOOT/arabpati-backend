@@ -14,7 +14,7 @@ const schema = {
   required: []
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class UploadImagesService extends ServiceBase {
   get constraints () {

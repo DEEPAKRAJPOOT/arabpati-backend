@@ -25,7 +25,7 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false
     },
     thumbnailUrl: {
-      type: DataTypes.JSONB,
+      type: DataTypes.STRING,
       allowNull: true
     },
     isActive: {

@@ -9,7 +9,7 @@ const schema = {
   required: ['sourceUser', 'options', 'transactionType', 'addAmount']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class TransactionHandlerService extends ServiceBase {
   get constraints () {

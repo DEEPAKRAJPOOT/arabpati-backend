@@ -17,7 +17,7 @@ const schema = {
   required: ['id']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class UpdateUserCurrencyService extends ServiceBase {
   get constraints () {

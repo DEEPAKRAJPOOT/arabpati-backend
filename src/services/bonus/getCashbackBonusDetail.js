@@ -14,7 +14,7 @@ const schema = {
   type: 'object',
   required: ['tenantId']
 }
-const constraints = ajv.compile(schema)
+
 
 export class GetCashbackBonusService extends ServiceBase {
   get constraints () {

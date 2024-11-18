@@ -1,17 +1,19 @@
 import config from '@src/configs/app.config'
+import databaseOptions from '@src/configs/database.config'
 import { readdirSync } from 'fs'
-import path, { basename as _basename } from 'path'
+import path, { basename as _basename, join } from 'path'
 import Sequelize from 'sequelize'
 
 const basename = _basename(__filename)
 const env = config.get('env')
 const dbConfig = require('@src/configs/database.config')[env]
 
+
 const db = {}
 
 let sequelize
-if (dbConfig.use_env_variable) {
-  sequelize = new Sequelize(process.env[dbConfig.use_env_variable], dbConfig)
+if (databaseOptions) {
+  sequelize = new Sequelize({ ...databaseOptions })
 } else {
   sequelize = new Sequelize(
     dbConfig.database,
@@ -29,12 +31,12 @@ readdirSync(__dirname)
     const model = require(path.join(__dirname, file))(sequelize, Sequelize.DataTypes)
     db[model.name] = model
   })
-
 Object.keys(db).forEach((modelName) => {
   if (db[modelName].associate) {
     db[modelName].associate(db)
   }
 })
+
 
 db.sequelize = sequelize
 db.Sequelize = Sequelize

@@ -55,10 +55,10 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: true,
       defaultValue: true
     },
-    group: {
-      type: DataTypes.STRING,
-      allowNull: true
-    }
+    permission: {
+      type: DataTypes.JSONB,
+      allowNull: false
+    },
   }, {
     sequelize,
     underscored: true,
@@ -71,16 +71,11 @@ module.exports = (sequelize, DataTypes) => {
     AdminUser.belongsTo(models.AdminRole, {
       foreignKey: 'adminRoleId'
     })
-    AdminUser.hasOne(models.AdminUserPermission, {
-      as: 'userPermission',
-      foreignKey: 'adminUserId',
-      onDelete: 'cascade'
+    AdminUser.hasMany(models.AffiliateRequest, {
+      foreignKey: 'actionId',
+      as: 'actionAffiliateRequests',
+      constraints: false
     })
-    // AdminUser.hasMany(models.AffiliateRequest, {
-    //   foreignKey: 'actionId',
-    //   as: 'actionAffiliateRequests',
-    //   constraints: false
-    // });
   }
 
   return AdminUser

@@ -67,7 +67,7 @@ module.exports = function (sequelize, DataTypes) {
   })
 
   WithdrawRequest.associate = function (model) {
-    WithdrawRequest.belongsTo(model.User, { foreignKey: 'userId' })
+    // WithdrawRequest.belongsTo(model.User, { foreignKey: 'userId' })
   }
 
   return WithdrawRequest

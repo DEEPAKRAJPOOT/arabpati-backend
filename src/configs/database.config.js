@@ -1,14 +1,15 @@
-import config from './app.config'
+// const { Logger } = require('@src/libs/logger')
+const config = require('./app.config')
 
-const commonSetting = {
+const dbSettings = {
   database: config.get('sequelize.name'),
   replication: {
-    read: {
+    read: [{
       username: config.get('sequelize.user'),
       password: config.get('sequelize.password'),
       host: config.get('sequelize.readHost'),
       port: config.get('sequelize.port')
-    },
+    }],
     write: {
       username: config.get('sequelize.user'),
       password: config.get('sequelize.password'),
@@ -16,37 +17,40 @@ const commonSetting = {
       port: config.get('sequelize.port')
     }
   },
-
-  dialect: 'postgres',
-  logging: false,
-  dialectOptions: {
-    application_name: config.get('app.name'),
-    // ssl: {
-    //   require: true, // This will help you. But you will see nwe error
-    //   rejectUnauthorized: false // This line will fix new error
-    // }
+  // logging: (logs) => Logger.info(`database query :: ${logs}`),
+  pool: {
+    max: 30,
+    min: 0,
+    acquire: 60000,
+    idle: 5000
   },
+  dialect: 'postgres',
+  dialectOptions: {
+    application_name: config.get('app.name')
+  },
+  migrationStorage: 'sequelize',
+  migrationStorageTableName: 'sequelize_migration_meta',
+  seederStorage: 'sequelize',
+  seederStorageTableName: 'sequelize_seed_meta',
   define: {
     underscored: true,
     timestamps: true
-  },
-  pool: {
-    max: 50,
-    min: 0,
-    idle: 5000,
-    evict: 5000,
-    acquire: 200000
   }
 }
 
-export const development = {
-  ...commonSetting
-}
+const databaseOptions = {
+  development: {
+    ...dbSettings
+  },
+  test: {
+    ...dbSettings
+  },
+  staging: {
+    ...dbSettings
+  },
+  production: {
+    ...dbSettings
+  }
+}[config.get('env')]
 
-export const staging = {
-  ...commonSetting
-}
-
-export const production = {
-  ...commonSetting
-}
+module.exports = databaseOptions

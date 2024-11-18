@@ -1,30 +1,26 @@
-'use strict'
+/**
+ * @function
+ * @param {import("sequelize").Sequelize} sequelize
+ */
+module.exports = (sequelize, DataTypes) => {
+    const Currency = sequelize.define('Currency', {
+        code: {
+            type: DataTypes.STRING,
+            primaryKey: true,
+        },
+        name: {
+            type: DataTypes.STRING(50),
+            allowNull: false,
+        }
+    }, {
+        timestamps: true,
+        underscored: true,
+        tableName: 'currencies',
+    })
 
-module.exports = function (sequelize, DataTypes) {
-  const Currency = sequelize.define('Currency', {
-    id: {
-      type: DataTypes.INTEGER,
-      autoIncrement: true,
-      primaryKey: true
-    },
-    code: {
-      type: DataTypes.STRING(3),
-      allowNull: false,
-      unique: true
-    },
-    name: {
-      type: DataTypes.STRING(50),
-      allowNull: false
+    Currency.associate = (models) => {
+        Currency.hasMany(models.Wallet, { foreignKey: 'currencyCode', onDelete: 'CASCADE' })
     }
-  }, {
-    timestamps: true,
-    underscored: true,
-    tableName: 'currencies'
-  })
 
-  Currency.associate = (models) => {
-    Currency.hasMany(models.Wallet, { foreignKey: 'currencyId', onDelete: 'CASCADE' })
-  }
-
-  return Currency
+    return Currency
 }

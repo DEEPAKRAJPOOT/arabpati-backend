@@ -18,7 +18,7 @@ const schema = {
   required: ['email']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class RefreshEmailTokenService extends ServiceBase {
   get constraints () {

@@ -32,61 +32,16 @@ module.exports = function (sequelize, DataTypes) {
       type: DataTypes.DATE,
       allowNull: true
     },
-    loyaltyPoints: {
-      type: DataTypes.FLOAT,
-      allowNull: false,
-      defaultValue: 0
+    referralCode: {
+      type: DataTypes.STRING,
+      allowNull: true,
     },
     referralPercentage: {
       type: DataTypes.FLOAT,
       allowNull: true
     },
-    affliatePercentage: {
-      type: DataTypes.FLOAT,
-      allowNull: true
-    },
-    disabledAt: {
-      type: DataTypes.DATE,
-      allowNull: true
-    },
-    disabledByType: {
-      type: DataTypes.STRING,
-      allowNull: true
-    },
-    disabledById: {
-      type: DataTypes.INTEGER,
-      allowNull: true
-    },
     disableReason: {
       type: DataTypes.STRING,
-      allowNull: true
-    },
-    defaultDisableReason: {
-      type: DataTypes.STRING,
-      allowNull: true
-    },
-    newPasswordKey: {
-      type: DataTypes.STRING,
-      allowNull: true
-    },
-    newPasswordRequested: {
-      type: DataTypes.DATE,
-      allowNull: true
-    },
-    documentLabels: {
-      type: DataTypes.JSONB,
-      allowNull: true
-    },
-    requestedDocuments: {
-      type: DataTypes.JSONB,
-      allowNull: true
-    },
-    tags: {
-      type: DataTypes.JSONB,
-      allowNull: true
-    },
-    bannerText: {
-      type: DataTypes.JSONB,
       allowNull: true
     }
   }, {

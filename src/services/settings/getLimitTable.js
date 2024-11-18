@@ -11,7 +11,7 @@ const schema = {
   required: ['id']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class GetLimitTableService extends ServiceBase {
   get constraints () {

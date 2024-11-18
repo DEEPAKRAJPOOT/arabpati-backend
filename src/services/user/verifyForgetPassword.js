@@ -24,7 +24,7 @@ const schema = {
   required: ['newPasswordKey']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class VerifyForgetPasswordService extends ServiceBase {
   get constraints () {

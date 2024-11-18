@@ -21,7 +21,7 @@ const schema = {
   required: ['id', 'password', 'user', 'reset']
 }
 
-const constraints = ajv.compile(schema)
+
 
 export class SetDepositLimitService extends ServiceBase {
   get constraints () {

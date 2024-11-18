@@ -48,10 +48,6 @@ module.exports = function (sequelize, DataTypes) {
       type: DataTypes.STRING,
       allowNull: true
     },
-    signInType: {
-      type: DataTypes.STRING,
-      allowNull: true
-    },
     lastLoginDate: {
       type: DataTypes.DATE,
       allowNull: true

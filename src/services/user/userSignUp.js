@@ -22,19 +22,14 @@ export class UserSignUpService extends BaseHandler {
       if (checkUsername) return new AppError(Errors.USER_ALREADY_EXISTS)
 
       const currencies = (await db.Currency.findAll({
-        where: { isActive: true },
-        attributes: ['currencyId', 'isPrimary']
+        attributes: ['code']
       })).map((obj) => ({
-        currencyId: obj.currencyId,
-        isPrimary: obj.isPrimary
+        code: obj.code
       }))
 
       const walletObjects = currencies.map(currency => ({
-        currencyId: currency.currencyId,
-        isPrimary: currency.isPrimary,
-        amount: 0,
-        nonCashAmount: 0,
-        winningAmount: 0
+        currencyCode: currency.code,
+        balance: 0
       }))
 
       if (referralCode) {
@@ -55,10 +50,10 @@ export class UserSignUpService extends BaseHandler {
           referralCode: uid.rnd(),
           isEmailVerified: false,
           locale: language,
-          Wallets: walletObjects
+          userWallet: walletObjects
         },
         {
-          include: { model: db.Wallet },
+          include: { model: db.Wallet, as : 'userWallet' },
           transaction
         })
       if (referralCode && refParentId) await AddReferralBonusService.execute({ user, transaction })
@@ -67,9 +62,9 @@ export class UserSignUpService extends BaseHandler {
       user.dataValues.token = accessToken
       return { user }
     } catch (error) {
-      console.log(error)
-      // Logger ("User signup error ", { message: error })
-      this.handleError(error)
+      // console.log(error)
+      Logger ("User signup error ", { message: error })
+      return this.handleError(error)
     }
   }
 }

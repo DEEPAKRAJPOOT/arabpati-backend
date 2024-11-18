@@ -11,24 +11,20 @@ export class GetAuthTokenService extends ServiceBase {
     try {
       const user = await db.User.findOne({
         where: { username },
-        attributes: ['userId', 'username', 'firstName', 'lastName', 'password', 'createdAt', 'referralCode'],
+        attributes: ['userId', 'username', 'firstName', 'lastName', 'password', 'createdAt'],
         include: {
           model: db.Wallet,
-          attributes: ['amount', 'walletId'],
-          include: {
-            model: db.Currency,
-            attributes: ['code']
-          }
+          as: 'userWallet',
+          attributes: ['balance', 'currencyCode']
         },
-        order: [[{ model: db.Wallet }, 'isPrimary', 'DESC']]
       })
       if (!user) return new AppError(Errors.USER_NOT_EXISTS)
       if (!await comparePassword(password, user.password)) return new AppError(Errors.WRONG_PASSWORD_ERROR)
       const accessToken = await createAccessToken(user)
-
+      delete user.dataValues.password
       return { user, accessToken }
     } catch (error) {
-      this.handleError(error)
+      return this.handleError(error)
     }
   }
 }

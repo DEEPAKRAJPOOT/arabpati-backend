@@ -18,8 +18,8 @@ export class GetAuthTokenService extends ServiceBase {
           attributes: ['balance', 'currencyCode']
         },
       })
-      if (!user) return new AppError(Errors.USER_NOT_EXISTS)
-      if (!await comparePassword(password, user.password)) return new AppError(Errors.WRONG_PASSWORD_ERROR)
+      if (!user) throw new AppError(Errors.USER_NOT_EXISTS)
+      if (!await comparePassword(password, user.password)) throw new AppError(Errors.WRONG_PASSWORD_ERROR)
       const accessToken = await createAccessToken(user)
       delete user.dataValues.password
       return { user, accessToken }
